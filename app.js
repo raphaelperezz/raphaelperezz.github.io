@@ -53,9 +53,9 @@ if('IntersectionObserver' in window){
 
 /* ---------- hero engine callouts ---------- */
 var CALL=[
-  {h:'Thermal analysis',p:'Steady-state and transient thermal FEA. Temperatures feed the structural model, and I read the results against the design assumptions behind the hardware, flagging anything that needs another look.'},
-  {h:'Structural and bolted joints',p:'Nonlinear structural FEA with contact at interfaces. I work out loads and boundary conditions by hand before a model runs, and I run ultrasonic bolt preload tests.'},
-  {h:'Vibration and dynamics',p:'Modal, random vibration and fatigue analysis, driven by PSD vibration envelopes for low-frequency and broadband operating cases.'},
+  {h:'Thermal analysis',p:'Steady-state and transient thermal FEA. Temperatures feed the structural model, and results are read against the design assumptions behind the hardware, flagging anything that needs another look.'},
+  {h:'Structural and bolted joints',p:'Nonlinear structural FEA with contact at interfaces. Loads and boundary conditions were worked out by hand before a model ran, alongside ultrasonic bolt preload tests.'},
+  {h:'Vibration and dynamics',p:'Modal, random vibration and fatigue analysis of engine hardware, with vibration inputs based on engine-test data.'},
   {h:'Engine-test data',p:'Accelerometer data from engine tests processed as time histories, spectrograms and PSDs in Python and MATLAB, then used to correlate the models.'}
 ];
 (function(){
@@ -79,10 +79,10 @@ var STEPS=[
   {h:'Model build',p:'Prepare engine-component geometry for analysis: defeature and refine CAD, build and refine the mesh, assign materials and define contact. Loads and boundary conditions come from hand calculations, so I know what the model should see before it runs.',t:['ANSYS Mechanical','Siemens NX','Teamcenter','Hand calcs']},
   {h:'Thermal analysis',p:'Steady-state and transient thermal studies of engine hardware. I interpret the temperature distributions against the current configuration and design assumptions, identify significant findings and potential concerns, and help evaluate possible design changes.',t:['Steady-state','Transient','Design evaluation']},
   {h:'Nonlinear structural',p:'Apply mechanical and thermal loads with boundary conditions and solve nonlinear structural models with contact, then evaluate stress and deformation.',t:['Nonlinear','Contact','Thermo-structural']},
-  {h:'Vibration environments',p:'Develop PSD vibration envelopes that represent the engine hardware environment, with low-frequency and broadband operating cases handled separately, and prepare them as inputs for structural dynamics.',t:['PSD envelopes','Low-frequency cases','Broadband cases']},
+  {h:'Engine-test vibration data',p:'Process accelerometer data from 100+ engine tests using PSDs, spectrograms and time-history analysis to characterize the vibration the hardware sees, and prepare it as input for structural dynamics.',t:['FFT / PSD','Spectrograms','Time histories']},
   {h:'Dynamics and fatigue',p:'Modal analysis to place natural frequencies against the environment, random vibration for response, and fatigue for repeated loading, assessed against structural qualification requirements.',t:['Modal','Random vibration','Fatigue']},
-  {h:'Test data and correlation',p:'Process engine-test accelerometer data using time histories, spectrograms and PSDs, correlate models to the measurements, and automate the post-processing in Python and MATLAB. Also run bolt preload tests with an ultrasonic tension monitor.',t:['FFT / PSD','Spectrograms','Python','MATLAB','Ultrasonic preload']},
-  {h:'Margins and reviews',p:'Calculate structural margins to NASA-STD-5012 and document the results for design and qualification reviews. Then walk the engine development and propulsion systems teams through what the results mean for the hardware.',t:['NASA-STD-5012','Design reviews','Qualification']}
+  {h:'Correlation and automation',p:'Correlate FEA to engine-test data and automate the post-processing in Python and MATLAB, cutting turnaround from 2 days to under 2 hours. Also ran 4 bolt preload tests on 30+ bolts with an ultrasonic tension monitor to inform aerospace safety standards.',t:['Test correlation','Python','MATLAB','Ultrasonic preload']},
+  {h:'Margins and reviews',p:'Calculate structural margins to NASA-STD-5012 and document the results for 5+ design and qualification reviews. Then walk the engine development and propulsion systems teams through what the results mean for the hardware.',t:['NASA-STD-5012','Design reviews','Qualification']}
 ];
 (function(){
   var d=$('#pipeDetail'), bs=$$('.pipeline button'); if(!d) return;
@@ -92,87 +92,16 @@ var STEPS=[
   show(0);
 })();
 
-/* ---------- PSD envelope builder (synthetic data) ---------- */
-(function(){
-  var svg=$('#envSvg'); if(!svg) return;
-  var F0=20, F1=2000, N=240, fs=[];
-  for(var i=0;i<N;i++) fs.push(F0*Math.pow(F1/F0,i/(N-1)));
-  var seed=11; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
-  function gauss(){ var u=rnd()||1e-9, v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
-  function run(scale,peaks){
-    return fs.map(function(f){
-      var b = f<120 ? .010*scale*Math.pow(f/60,.9) : .010*scale*Math.pow(2,.9)*Math.pow(f/120,-.15);
-      if(f>900) b*=Math.pow(f/900,-1.1);
-      peaks.forEach(function(p){ b+=p[1]*scale*Math.exp(-Math.pow((Math.log(f)-Math.log(p[0]))/p[2],2)); });
-      return b*Math.exp(.16*gauss());
-    });
-  }
-  var RUNS=[
-    {k:'A',c:'#7D92AC',d:run(1.0,[[420,.05,.08]])},
-    {k:'B',c:'#A3B5CB',d:run(.85,[[610,.06,.07]])},
-    {k:'C',c:'#5C7593',d:run(1.15,[[420,.07,.06],[1100,.03,.08]])},
-    {k:'D',c:'#B8C6D6',d:run(.9,[[240,.05,.08]])},
-    {k:'E',c:'#3D5A80',lf:true,d:run(.95,[[85,.42,.06]])}
-  ];
-  var on={A:1,B:1,C:1,D:1,E:1};
-  var L=46,R=428,T=12,B=208;
-  var fx=function(f){return L+(Math.log10(f)-Math.log10(F0))/(Math.log10(F1)-Math.log10(F0))*(R-L)};
-  var y0=Math.log10(.001), y1=Math.log10(1);
-  var fy=function(p){return B-(Math.log10(Math.max(p,.00101))-y0)/(y1-y0)*(B-T)};
-  function grms(d){ var a=0; for(var i=1;i<N;i++) a+=.5*(d[i]+d[i-1])*(fs[i]-fs[i-1]); return Math.sqrt(a); }
-  function envelope(set,n){
-    var edges=[]; for(var j=0;j<=n;j++) edges.push(F0*Math.pow(F1/F0,j/n));
-    var lv=[];
-    for(j=0;j<n;j++){ var m=0; for(var i=0;i<N;i++){ if(fs[i]>=edges[j]&&fs[i]<=edges[j+1]) set.forEach(function(r){ if(r.d[i]>m) m=r.d[i]; }); } lv.push(m); }
-    var a=0; for(j=0;j<n;j++) a+=lv[j]*(edges[j+1]-edges[j]);
-    return {edges:edges,lv:lv,g:Math.sqrt(a)};
-  }
-  function stepPath(e){ var s=''; for(var j=0;j<e.lv.length;j++){ var x0=fx(e.edges[j]).toFixed(1), x1=fx(e.edges[j+1]).toFixed(1), y=fy(e.lv[j]).toFixed(1); s+=(j?'L':'M')+x0+','+y+' L'+x1+','+y+' '; } return s; }
-  var box=$('#runs');
-  box.innerHTML=RUNS.map(function(r){ return '<label><input type="checkbox" data-k="'+r.k+'" checked><i style="background:'+r.c+'"></i>Run '+r.k+(r.lf?' · low-freq':'')+'</label>'; }).join('');
-  $$('input',box).forEach(function(c){ c.addEventListener('change',function(){ on[c.dataset.k]=c.checked?1:0; draw(); }); });
-  var bands=$('#bands'), sep=$('#sepLF');
-  bands.addEventListener('input',draw); sep.addEventListener('change',draw);
-  function draw(){
-    var n=+bands.value; $('#bandsV').textContent=n+' bands';
-    var act=RUNS.filter(function(r){return on[r.k]});
-    var main=sep.checked ? act.filter(function(r){return !r.lf}) : act;
-    var lfs=sep.checked ? act.filter(function(r){return r.lf}) : [];
-    var g='', ax='class="ax"';
-    [100,1000].forEach(function(f){ g+='<line x1="'+fx(f)+'" y1="'+T+'" x2="'+fx(f)+'" y2="'+B+'" stroke="#E3E7EC"/>'; });
-    [.01,.1].forEach(function(p){ g+='<line x1="'+L+'" y1="'+fy(p)+'" x2="'+R+'" y2="'+fy(p)+'" stroke="#E3E7EC"/>'; });
-    g+='<rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="none" stroke="#C5CED8"/>';
-    [[20,'20','start'],[100,'100','middle'],[1000,'1000','middle'],[2000,'2000','end']].forEach(function(a){ g+='<text '+ax+' x="'+fx(a[0])+'" y="'+(B+13)+'" text-anchor="'+a[2]+'">'+a[1]+'</text>'; });
-    [[.001,'0.001'],[.01,'0.01'],[.1,'0.1'],[1,'1']].forEach(function(a){ g+='<text '+ax+' x="'+(L-5)+'" y="'+(fy(a[0])+3)+'" text-anchor="end">'+a[1]+'</text>'; });
-    g+='<text '+ax+' x="'+((L+R)/2)+'" y="'+(B+30)+'" text-anchor="middle">Frequency (Hz)</text>';
-    g+='<text '+ax+' x="12" y="'+((T+B)/2)+'" transform="rotate(-90 12 '+((T+B)/2)+')" text-anchor="middle">PSD (g²/Hz)</text>';
-    act.forEach(function(r){ g+='<polyline fill="none" stroke="'+r.c+'" stroke-width="'+(r.lf?1.4:1.1)+'" points="'+fs.map(function(f,i){return fx(f).toFixed(1)+','+fy(r.d[i]).toFixed(1)}).join(' ')+'"/>'; });
-    var em=null, el=null;
-    if(lfs.length){ el=envelope(lfs,n); g+='<path d="'+stepPath(el)+'" fill="none" stroke="#2C7DA0" stroke-width="2" stroke-dasharray="6 4"/>'; }
-    if(main.length){ em=envelope(main,n); g+='<path d="'+stepPath(em)+'" fill="none" stroke="#0B1F3A" stroke-width="2.4"/>'; }
-    var lx=R-150, ly=B-48;
-    g+='<rect x="'+lx+'" y="'+ly+'" width="144" height="'+(el?42:28)+'" fill="#fff" fill-opacity=".92" stroke="#E3E7EC"/>';
-    g+='<line x1="'+(lx+8)+'" y1="'+(ly+14)+'" x2="'+(lx+26)+'" y2="'+(ly+14)+'" stroke="#0B1F3A" stroke-width="2.4"/><text '+ax+' x="'+(lx+32)+'" y="'+(ly+17)+'">'+(sep.checked?'broadband envelope':'envelope')+'</text>';
-    if(el) g+='<line x1="'+(lx+8)+'" y1="'+(ly+30)+'" x2="'+(lx+26)+'" y2="'+(ly+30)+'" stroke="#2C7DA0" stroke-width="2" stroke-dasharray="6 4"/><text '+ax+' x="'+(lx+32)+'" y="'+(ly+33)+'">low-frequency case</text>';
-    if(!act.length) g+='<text '+ax+' x="'+((L+R)/2)+'" y="'+((T+B)/2)+'" text-anchor="middle" style="font-size:12px">Select at least one run</text>';
-    svg.innerHTML=g;
-    if(em){ var w=Math.max.apply(null,main.map(function(r){return grms(r.d)}));
-      $('#gRun').textContent=w.toFixed(2); $('#gEnv').textContent=em.g.toFixed(2); $('#gRat').textContent=(em.g/w).toFixed(2)+'×'; }
-    else { $('#gRun').textContent='n/a'; $('#gEnv').textContent='n/a'; $('#gRat').textContent='n/a'; }
-  }
-  draw();
-})();
-
 /* ---------- capability matrix ---------- */
 var CAPS=[
   {k:'Thermal & thermo-structural',d:'Steady-state and transient thermal analysis, coupled to structural models, plus lumped energy balances for sizing.',e:[
     ['ROCKET LAB','Steady-state and transient thermal studies feeding coupled thermal-structural FEA','#experience'],
     ['ROCKET LAB','Thermal results interpreted against design assumptions; potential concerns raised for review','#experience'],
     ['CASE 01','Energy balance sizing heaters to a ±0.1 °C PID hold','#digest']]},
-  {k:'Vibration & dynamics',d:'Vibration environments from engine-test data, modal and random vibration analysis, and accelerometer data processing.',e:[
-    ['ROCKET LAB','PSD vibration envelopes for low-frequency and broadband operating cases','#experience'],
+  {k:'Vibration & dynamics',d:'Engine-test vibration data, modal and random vibration analysis, and accelerometer data processing.',e:[
+    ['ROCKET LAB','Accelerometer data from 100+ engine tests processed for vibration analysis','#experience'],
     ['ROCKET LAB','Modal, random vibration and fatigue analysis of engine hardware','#experience'],
-    ['ROCKET LAB','Engine-test accelerometer data: time histories, spectrograms, PSDs','#experience']]},
+    ['ROCKET LAB','Python and MATLAB post-processing: 2 days down to under 2 hours','#experience']]},
   {k:'Nonlinear & contact FEA',d:'Nonlinear structural analysis with contact, large deformation, hyperelastic and elastic-plastic materials.',e:[
     ['ROCKET LAB','Nonlinear structural models of Archimedes engine hardware with defined contact','#experience'],
     ['CASE 02','Hyperelastic gasket with frictional self-contact, CPE4RH hybrid elements','#gasket'],

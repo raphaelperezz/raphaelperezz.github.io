@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23F8FAFC' stroke='%230D1B2A' stroke-width='2.5'/%3E%3Crect x='22' y='22' width='9' height='9' fill='%231F4E8C'/%3E%3Ctext x='15' y='21' font-family='Arial Narrow,sans-serif' font-size='13' font-weight='700' fill='%230D1B2A' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <link rel="preload" href="assets/fonts/saira-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
@@ -44,10 +44,10 @@
   <div class="wrap">
     <div class="hero-in">
       <div class="rv">
-        <div class="kick"><span class="chip"><span class="dot"></span>Propulsion Analyst Intern · Rocket Lab</span><span class="chip">Archimedes engine</span></div>
+        <div class="kick"><span class="chip">Propulsion Analyst Intern · Rocket Lab</span><span class="chip">Archimedes engine · Aug to Nov 2026</span></div>
         <h1>Raphael<span>Perez</span></h1>
         <div class="role">Mechanical engineer<i>/</i>Structural and thermal analysis</div>
-        <p class="lede">Propulsion analyst intern at Rocket Lab on the Archimedes engine. I run structural, thermal, vibration and fatigue analysis on engine hardware, set up loads and boundary conditions with hand calculations, and correlate models to engine-test data.</p>
+        <p class="lede">Mechanical engineer finishing an M.S. at the University of Florida. As a propulsion analyst intern at Rocket Lab, I ran structural, thermal, vibration and fatigue analysis on Archimedes engine hardware, set up loads and boundary conditions with hand calculations, and correlated models to engine-test data.</p>
         <div class="hero-chips">
           <span class="chip">U.S. Citizen</span>
           <span class="chip">Clearance eligible</span>
@@ -134,7 +134,7 @@
       </div>
     </div>
     <div class="spec rv">
-      <div><span>Current</span><b>Rocket Lab</b><small>Archimedes engine analysis</small></div>
+      <div><span>Most recent</span><b>Rocket Lab</b><small>Archimedes engine analysis</small></div>
       <div><span>Graduate GPA</span><b>4.00</b><small>M.S. ME, University of Florida</small></div>
       <div><span>Case studies</span><b>7</b><small>Each with validation and limits</small></div>
       <div><span>Status</span><b>U.S. Citizen</b><small>Clearance eligible</small></div>
@@ -156,49 +156,45 @@
         <article class="panel xp-main rv">
           <div class="xp-head">
             <h3>Propulsion Analyst Intern<small>Rocket Lab USA · Archimedes engine for Neutron</small></h3>
-            <div class="xp-when">Long Beach, CA<br>Aug 2026 to Present</div>
+            <div class="xp-when">Long Beach, CA<br>Aug to Nov 2026</div>
           </div>
-          <p class="xp-lead">I build and run ANSYS models of Archimedes engine hardware, develop vibration environments from engine-test data, and bring findings to the engine development and propulsion systems teams.</p>
+          <p class="xp-lead">I built and ran nonlinear structural and coupled thermal ANSYS models of three Archimedes engine assemblies, processed vibration data from engine tests, and brought the results to the engine development and propulsion teams.</p>
           <div class="pipeline" role="tablist" aria-label="Analysis workflow">
             <button class="on" data-step="0"><i>01</i>Model</button>
             <button data-step="1"><i>02</i>Thermal</button>
             <button data-step="2"><i>03</i>Structural</button>
-            <button data-step="3"><i>04</i>Environment</button>
+            <button data-step="3"><i>04</i>Test data</button>
             <button data-step="4"><i>05</i>Dynamics</button>
-            <button data-step="5"><i>06</i>Test data</button>
+            <button data-step="5"><i>06</i>Correlation</button>
             <button data-step="6"><i>07</i>Reviews</button>
           </div>
           <div class="pipe-detail" id="pipeDetail" aria-live="polite"></div>
-          <p class="note xp-note">Rocket Lab hardware, data and results are proprietary and export controlled. Everything here describes methods only.</p>
+          <p class="note xp-note">Rocket Lab hardware, data and results are proprietary and export controlled. This section describes my role and methods only.</p>
         </article>
         <article class="panel rv">
           <div class="xp-mini">
             <h5>Mechanical Engineering Expert · AfterQuery</h5>
             <div class="w">Remote · Apr to Jun 2026</div>
-            <p>Wrote mechanical design benchmarks with requirements, ISO tolerances, materials, finishes and GD&amp;T. Built parametric FreeCAD models, drawings and STEP/STL files, then graded AI-generated CAD against the spec.</p>
+            <p>Authored 20+ CAD models and design benchmarks with requirements, ISO tolerances, materials, finishes and GD&amp;T. Built parametric FreeCAD models, drawings and STEP/STL files, and evaluated AI-generated CAD for specification compliance.</p>
           </div>
           <div class="xp-mini">
             <h5>AI Search Quality Evaluator · Welocalize</h5>
             <div class="w">Miami, FL · Jun 2024 to Apr 2026</div>
-            <p>Evaluated AI search outputs and query datasets to find failure modes and ranking inconsistencies.</p>
+            <p>Classified 10,000+ search queries per week against relevance guidelines, improving result quality metrics by 15%.</p>
           </div>
         </article>
       </div>
 
-      <article class="panel tool env rv">
-        <div class="tag-l blue">Interactive · how a vibration envelope is built</div>
-        <h4>PSD envelope builder</h4>
-        <p class="sub">Five synthetic test runs. Pick which ones to bound, set the band resolution, and see what each choice costs in overall Grms. Run E has a strong low-frequency tone.</p>
-        <svg id="envSvg" viewBox="0 0 440 250" role="img" aria-label="Log-log PSD plot with test runs and the envelope"></svg>
-        <div class="runs" id="runs"></div>
-        <label class="switch"><input type="checkbox" id="sepLF"> Envelope the low-frequency run as its own case</label>
-        <div class="ctrl"><label for="bands"><span>Band resolution</span><b id="bandsV">8 bands</b></label><input type="range" id="bands" min="3" max="24" step="1" value="8"></div>
-        <div class="readout">
-          <div><b id="gRun"> </b><span>Worst run Grms</span></div>
-          <div class="hot"><b id="gEnv"> </b><span>Envelope Grms</span></div>
-          <div><b id="gRat"> </b><span>Conservatism</span></div>
-        </div>
-        <p class="note" style="margin-top:12px">Synthetic data generated in your browser, not Rocket Lab data. Coarse bands are simple and conservative; fine bands follow the data more closely. Bounding a strong tone together with broadband runs raises the whole envelope.</p>
+      <article class="panel tool rlsum rv">
+        <div class="tag-l blue">Internship summary</div>
+        <h4>Rocket Lab at a glance</h4>
+        <ul class="gl">
+          <li><b>3</b><span>Archimedes engine assemblies analyzed with nonlinear structural and coupled steady-state and transient thermal FEA</span></li>
+          <li><b>100+</b><span>Engine tests processed from accelerometer data: PSDs, spectrograms and time histories</span></li>
+          <li><b>2 days &rarr; &lt;2 hrs</b><span>Post-processing turnaround after automating it in Python and MATLAB</span></li>
+          <li><b>5+</b><span>Design and qualification reviews supported with analysis results and NASA-STD-5012 margins</span></li>
+          <li><b>30+</b><span>Bolts measured across 4 preload tests with an ultrasonic tension monitor</span></li>
+        </ul>
       </article>
     </div>
   </div>
@@ -682,11 +678,11 @@
     </div>
     <div class="about">
       <div class="rv">
-        <p>I'm a mechanical engineer focused on structural and thermal analysis of hardware. At Rocket Lab I run thermal, structural and vibration analyses of engine components, set up loads and boundary conditions with hand calculations, correlate models to test data, and report margins for design and qualification reviews.</p>
+        <p>I'm a mechanical engineer focused on structural and thermal analysis of hardware. At Rocket Lab I ran thermal, structural and vibration analyses of engine components, set up loads and boundary conditions with hand calculations, correlated models to test data, and reported margins for design and qualification reviews.</p>
         <p>My graduate coursework covers nonlinear FEA, continuum mechanics and optimal control. My undergraduate projects included leading the mechanical design of an instrumented test vessel from trade study to validation, structural analysis with GD&amp;T drawing packages, and machining.</p>
         <p>I'm looking for full-time roles in <b>propulsion, structures, thermal analysis and test</b> in aerospace and defense, starting after December 2026.</p>
         <div class="skills">
-          <div><h6>Analysis</h6><div class="tags"><span>Nonlinear structural FEA</span><span>Coupled thermo-structural</span><span>Modal</span><span>Random vibration</span><span>PSD envelopes</span><span>Fatigue</span><span>NASA-STD-5012</span><span>Contact</span><span>Hyperelastic</span><span>Plasticity</span></div></div>
+          <div><h6>Analysis</h6><div class="tags"><span>Nonlinear structural FEA</span><span>Coupled thermo-structural</span><span>Modal</span><span>Random vibration</span><span>Fatigue</span><span>NASA-STD-5012</span><span>Contact</span><span>Hyperelastic</span><span>Plasticity</span></div></div>
           <div><h6>Software</h6><div class="tags"><span>ANSYS Workbench / Mechanical</span><span>Abaqus/Standard</span><span>Siemens NX</span><span>Teamcenter</span><span>SolidWorks</span><span>Fusion 360</span></div></div>
           <div><h6>Code &amp; test</h6><div class="tags"><span>Python</span><span>MATLAB</span><span>Git</span><span>FFT / PSD</span><span>Spectrograms</span><span>Test correlation</span><span>LabVIEW / NI DAQ</span><span>Ultrasonic bolt preload</span></div></div>
           <div><h6>Design &amp; mfg</h6><div class="tags"><span>GD&amp;T (ASME Y14.5)</span><span>Tolerance analysis</span><span>DFM / DFA</span><span>FMEA</span><span>BOM</span><span>Manual mill / lathe</span></div></div>
@@ -695,7 +691,7 @@
       <div class="edu rv">
         <div class="panel"><div class="w">DEC 2026</div><h5>M.S. Mechanical Engineering</h5><p>University of Florida · GPA 4.00<br>Advanced Finite Element Methods (Abaqus), Optimal Control, Continuum Mechanics</p></div>
         <div class="panel"><div class="w">MAY 2025</div><h5>B.S. Mechanical Engineering, Cum Laude</h5><p>University of Florida · Minor in Biomechanics · GPA 3.65 (major 3.73)<br>Heat Transfer, Fluid Mechanics, Thermodynamics, Mechanics of Materials</p></div>
-        <div class="panel"><div class="w">STATUS</div><h5>U.S. Citizen · Clearance eligible</h5><p>Working in Long Beach, CA. Open to relocation.</p></div>
+        <div class="panel"><div class="w">STATUS</div><h5>U.S. Citizen · Clearance eligible</h5><p>Based in Miami, FL. Open to relocation.</p></div>
       </div>
     </div>
   </div>
@@ -736,6 +732,6 @@
 </div>
 
 <script defer src="assets/vendor/katex/katex.min.js"></script>
-<script defer src="app.js?v=8"></script>
+<script defer src="app.js?v=9"></script>
 </body>
 </html>
