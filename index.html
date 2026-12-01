@@ -1,468 +1,741 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raphael Perez, Mechanical Engineer | Aerospace and Defense</title>
-<meta name="description" content="Raphael Perez, mechanical engineer. Mechanical design, nonlinear FEA, thermal-fluid systems, manufacturing, and test. M.S. ME, University of Florida, GPA 4.00, Dec 2026. U.S. Citizen, clearance eligible.">
-<meta property="og:title" content="Raphael Perez, Mechanical Engineer">
-<meta property="og:description" content="Mechanical design, analysis, and hands-on hardware, validated by test. M.S. ME, GPA 4.00. U.S. Citizen, clearance eligible.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raphael Perez · Propulsion &amp; Structural Analysis</title>
+<meta name="description" content="Raphael Perez, mechanical engineer. Propulsion analyst intern at Rocket Lab on the Archimedes engine: structural, thermal and vibration analysis, engine-test data and correlation. M.S. ME, University of Florida, GPA 4.00. U.S. Citizen, clearance eligible.">
+<meta property="og:title" content="Raphael Perez · Propulsion &amp; Structural Analysis">
+<meta property="og:description" content="Structural, thermal and vibration analysis on rocket engine hardware, backed by hand calcs and test data. M.S. ME, UF, GPA 4.00.">
 <meta property="og:image" content="assets/gasket/mises-final.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script>(function(){try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23F8FAFC' stroke='%230D1B2A' stroke-width='2.5'/%3E%3Crect x='22' y='22' width='9' height='9' fill='%231F4E8C'/%3E%3Ctext x='15' y='21' font-family='Arial Narrow,sans-serif' font-size='13' font-weight='700' fill='%230D1B2A' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="preload" href="assets/fonts/saira-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
-
-<canvas id="flow" aria-hidden="true"></canvas>
-<div class="scrim" aria-hidden="true"></div>
-<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress"></div>
+<div class="frame" aria-hidden="true">
+  <span class="t" style="left:12.5%">1</span><span class="t" style="left:25%">2</span><span class="t" style="left:37.5%">3</span><span class="t" style="left:50%">4</span><span class="t" style="left:62.5%">5</span><span class="t" style="left:75%">6</span><span class="t" style="left:87.5%">7</span>
+  <span class="l" style="top:16.6%">A</span><span class="l" style="top:33.3%">B</span><span class="l" style="top:50%">C</span><span class="l" style="top:66.6%">D</span><span class="l" style="top:83.3%">E</span>
+</div>
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="#top"><span class="mk" aria-hidden="true">RP</span><b>Raphael Perez</b></a>
-    <div class="nav-right">
-    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Toggle light and dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.5M12 19.1v2.5M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M2.4 12h2.5M19.1 12h2.5M4.5 19.5l1.8-1.8M17.7 6.3l1.8-1.8"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8 8 0 1 1 9.6 4a6.3 6.3 0 0 0 10.4 10.4z"/></svg>
-    </button>
-    <button id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="#top"><span class="mk">RP</span><span><b>Raphael Perez</b><small>PROPULSION · STRUCTURES · TEST</small></span></a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between print and blueprint themes">BLUEPRINT</button>
+    <button id="navToggle" aria-expanded="false" aria-controls="navLinks">MENU</button>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#experience">Rocket Lab</a>
       <a href="#capabilities">Capabilities</a>
-      <a href="#work">Work</a>
+      <a href="#work">Projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta" href="files/Perez_Raphael_ME_Resume.pdf" download>Résumé ↓</a>
+      <a class="cta" href="files/Perez_Raphael_ME_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
     </nav>
-    </div>
   </div>
 </header>
 
-<main id="top">
-
-<section class="hero">
+<main id="main">
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow">Mechanical Engineer, M.S. 2026</span>
-    <h1>Raphael<br><span class="lit">Perez</span></h1>
-    <p class="role">Design / FEA / Thermal-Fluids / Manufacturing / Test</p>
-    <p class="pitch">I'm a mechanical engineer who enjoys working close to the hardware, taking a design from concept through <b>analysis, build, and test</b>. I care about understanding why a design performs the way it does, and I'm motivated by problems that challenge me to grow as an engineer. Focused on aerospace and defense.</p>
-    <div class="chips">
-      <span class="chip go">U.S. Citizen</span>
-      <span class="chip go">Clearance Eligible</span>
-      <span class="chip">M.S. ME, University of Florida, GPA 4.00</span>
-      <span class="chip">Miami, FL, open to relocation</span>
+    <div class="hero-in">
+      <div class="rv">
+        <div class="kick"><span class="chip"><span class="dot"></span>Propulsion Analyst Intern · Rocket Lab</span><span class="chip">Archimedes engine</span></div>
+        <h1>Raphael<span>Perez</span></h1>
+        <div class="role">Mechanical engineer<i>/</i>Structural and thermal analysis</div>
+        <p class="lede">Propulsion analyst intern at Rocket Lab on the Archimedes engine. I run structural, thermal, vibration and fatigue analysis on engine hardware, set up loads and boundary conditions with hand calculations, and correlate models to engine-test data.</p>
+        <div class="hero-chips">
+          <span class="chip">U.S. Citizen</span>
+          <span class="chip">Clearance eligible</span>
+          <span class="chip">M.S. ME · UF · GPA 4.00</span>
+          <span class="chip">Graduating Dec 2026</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn solid" href="#experience">See the work</a>
+          <a class="btn" href="files/Perez_Raphael_ME_Resume.pdf" target="_blank" rel="noopener">Résumé PDF</a>
+          <a class="btn" href="files/Perez_Raphael_Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF</a>
+        </div>
+      </div>
+
+      <div class="panel dwg rv">
+        <svg class="eng" viewBox="0 0 440 600" role="img" aria-label="Generic liquid rocket engine half-section drawing with numbered callouts">
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7"/></pattern>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arr" d="M0 1.5L10 5L0 8.5z"/></marker>
+          </defs>
+          <!-- highlight regions -->
+          <ellipse class="hl" data-k="0" cx="220" cy="352" rx="72" ry="26"/>
+          <rect class="hl" data-k="1" x="102" y="82" width="236" height="36"/>
+          <ellipse class="hl" data-k="2" cx="220" cy="478" rx="160" ry="62"/>
+          <rect class="hl" data-k="3" x="310" y="172" width="32" height="34"/>
+          <!-- centerline -->
+          <line class="cl" x1="220" y1="6" x2="220" y2="596"/>
+          <!-- sectioned left half -->
+          <g transform="matrix(-1 0 0 1 440 0)">
+            <path class="hatch fade" d="M308,110 L308,270 C308,312 262,330 258,352 C272,384 352,468 372,548 L381,548 C361,468 281,384 267,352 C271,334 317,314 317,270 L317,110 Z"/>
+            <rect class="hatch fade" x="220" y="92" width="110" height="18"/>
+          </g>
+          <!-- outlines, both halves -->
+          <g>
+            <path class="ln draw" pathLength="1" d="M308,110 L308,270 C308,312 262,330 258,352 C272,384 352,468 372,548"/>
+            <path class="ln draw" pathLength="1" d="M317,110 L317,270 C317,314 271,334 267,352 C281,384 361,468 381,548 L372,548"/>
+            <g transform="matrix(-1 0 0 1 440 0)">
+              <path class="ln draw" pathLength="1" d="M308,110 L308,270 C308,312 262,330 258,352 C272,384 352,468 372,548"/>
+              <path class="ln draw" pathLength="1" d="M317,110 L317,270 C317,314 271,334 267,352 C281,384 361,468 381,548 L372,548"/>
+            </g>
+            <rect class="ln draw" pathLength="1" x="110" y="92" width="220" height="18"/>
+            <path class="ln draw" pathLength="1" d="M128,92 C128,58 168,44 220,44 C272,44 312,58 312,92"/>
+            <rect class="ln draw" pathLength="1" x="208" y="18" width="24" height="26"/>
+            <!-- bolts -->
+            <rect class="ln fade" x="113" y="85" width="10" height="7"/><rect class="ln fade" x="317" y="85" width="10" height="7"/>
+            <line class="thin fade" x1="118" y1="80" x2="118" y2="116"/><line class="thin fade" x1="322" y1="80" x2="322" y2="116"/>
+            <!-- injector face -->
+            <line class="thin fade" x1="132" y1="118" x2="308" y2="118"/>
+            <!-- accelerometer -->
+            <rect class="ln fade" x="317" y="178" width="17" height="22"/>
+            <path class="thin fade" d="M334,189 C352,189 356,170 370,158"/>
+          </g>
+          <!-- dimensions -->
+          <g class="fade">
+            <line class="dim" x1="132" y1="160" x2="308" y2="160" marker-start="url(#ar)" marker-end="url(#ar)"/>
+            <text class="dimt" x="252" y="153">Ø Dc</text>
+            <line class="dim" x1="182" y1="352" x2="258" y2="352" marker-start="url(#ar)" marker-end="url(#ar)"/>
+            <text class="dimt" x="229" y="344">Ø Dt</text>
+            <line class="dim" x1="59" y1="552" x2="59" y2="578"/><line class="dim" x1="381" y1="552" x2="381" y2="578"/>
+            <line class="dim" x1="59" y1="572" x2="381" y2="572" marker-start="url(#ar)" marker-end="url(#ar)"/>
+            <text class="dimt" x="232" y="592">Ø De</text>
+            <line class="dim" x1="334" y1="92" x2="428" y2="92"/><line class="dim" x1="385" y1="548" x2="428" y2="548"/>
+            <line class="dim" x1="422" y1="92" x2="422" y2="548" marker-start="url(#ar)" marker-end="url(#ar)"/>
+            <text class="dimt" x="414" y="300" transform="rotate(-90 414 300)" text-anchor="middle">L</text>
+            <text class="dimt" x="268" y="230">ε = (De / Dt)²</text>
+          </g>
+          <!-- balloons + leaders -->
+          <g class="fade">
+            <path class="lead" d="M53,352 H174"/><circle cx="174" cy="352" r="2.5" style="fill:var(--acc)"/>
+            <path class="lead" d="M58,72 L113,88"/><circle cx="113" cy="88" r="2.5" style="fill:var(--acc)"/>
+            <path class="lead" d="M49,470 H80"/><circle cx="80" cy="470" r="2.5" style="fill:var(--acc)"/>
+            <path class="lead" d="M380,154 L335,184"/><circle cx="335" cy="184" r="2.5" style="fill:var(--acc)"/>
+            <g class="bal" data-k="0" tabindex="0" role="button" aria-label="Callout 1: thermal analysis"><circle cx="40" cy="352" r="13"/><text x="40" y="356">1</text></g>
+            <g class="bal" data-k="1" tabindex="0" role="button" aria-label="Callout 2: structural analysis and joints"><circle cx="46" cy="66" r="13"/><text x="46" y="70">2</text></g>
+            <g class="bal" data-k="2" tabindex="0" role="button" aria-label="Callout 3: vibration and dynamics"><circle cx="36" cy="470" r="13"/><text x="36" y="474">3</text></g>
+            <g class="bal" data-k="3" tabindex="0" role="button" aria-label="Callout 4: engine-test data"><circle cx="392" cy="146" r="13"/><text x="392" y="150">4</text></g>
+          </g>
+        </svg>
+        <div class="callout" aria-live="polite"><span class="bn" id="calN">1</span><div><h4 id="calH"></h4><p id="calP"></p></div></div>
+        <div class="tblock">
+          <div><span>Title</span><b>Liquid rocket engine · generic</b></div>
+          <div><span>Drawn</span><b>R. Perez</b></div>
+          <div><span>Scale</span><b>NTS</b></div>
+        </div>
+      </div>
     </div>
-    <div class="actions">
-      <a class="btn solid" href="files/Perez_Raphael_ME_Resume.pdf" download>Download résumé <span class="arr" aria-hidden="true">↓</span></a>
-      <a class="btn ghost" href="#work">See the work <span class="arr" aria-hidden="true">→</span></a>
+    <div class="spec rv">
+      <div><span>Current</span><b>Rocket Lab</b><small>Archimedes engine analysis</small></div>
+      <div><span>Graduate GPA</span><b>4.00</b><small>M.S. ME, University of Florida</small></div>
+      <div><span>Case studies</span><b>7</b><small>Each with validation and limits</small></div>
+      <div><span>Status</span><b>U.S. Citizen</b><small>Clearance eligible</small></div>
+    </div>
+    <p class="note" style="margin-top:10px">The drawing above is a generic concept engine, not Rocket Lab hardware.</p>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="block band" id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="cut"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4 H14 V17"/><polygon points="9,14 14,21 19,14"/></svg><span>Experience</span></div><h2>Rocket Lab internship</h2></div>
+      <p>Structural, thermal and vibration analysis of Archimedes engine hardware in ANSYS, from model build to margins for design and qualification reviews. Select a step for details.</p>
+    </div>
+
+    <div class="xp">
+      <div class="xp-col">
+        <article class="panel xp-main rv">
+          <div class="xp-head">
+            <h3>Propulsion Analyst Intern<small>Rocket Lab USA · Archimedes engine for Neutron</small></h3>
+            <div class="xp-when">Long Beach, CA<br>Aug 2026 to Present</div>
+          </div>
+          <p class="xp-lead">I build and run ANSYS models of Archimedes engine hardware, develop vibration environments from engine-test data, and bring findings to the engine development and propulsion systems teams.</p>
+          <div class="pipeline" role="tablist" aria-label="Analysis workflow">
+            <button class="on" data-step="0"><i>01</i>Model</button>
+            <button data-step="1"><i>02</i>Thermal</button>
+            <button data-step="2"><i>03</i>Structural</button>
+            <button data-step="3"><i>04</i>Environment</button>
+            <button data-step="4"><i>05</i>Dynamics</button>
+            <button data-step="5"><i>06</i>Test data</button>
+            <button data-step="6"><i>07</i>Reviews</button>
+          </div>
+          <div class="pipe-detail" id="pipeDetail" aria-live="polite"></div>
+          <p class="note xp-note">Rocket Lab hardware, data and results are proprietary and export controlled. Everything here describes methods only.</p>
+        </article>
+        <article class="panel rv">
+          <div class="xp-mini">
+            <h5>Mechanical Engineering Expert · AfterQuery</h5>
+            <div class="w">Remote · Apr to Jun 2026</div>
+            <p>Wrote mechanical design benchmarks with requirements, ISO tolerances, materials, finishes and GD&amp;T. Built parametric FreeCAD models, drawings and STEP/STL files, then graded AI-generated CAD against the spec.</p>
+          </div>
+          <div class="xp-mini">
+            <h5>AI Search Quality Evaluator · Welocalize</h5>
+            <div class="w">Miami, FL · Jun 2024 to Apr 2026</div>
+            <p>Evaluated AI search outputs and query datasets to find failure modes and ranking inconsistencies.</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel tool env rv">
+        <div class="tag-l blue">Interactive · how a vibration envelope is built</div>
+        <h4>PSD envelope builder</h4>
+        <p class="sub">Five synthetic test runs. Pick which ones to bound, set the band resolution, and see what each choice costs in overall Grms. Run E has a strong low-frequency tone.</p>
+        <svg id="envSvg" viewBox="0 0 440 250" role="img" aria-label="Log-log PSD plot with test runs and the envelope"></svg>
+        <div class="runs" id="runs"></div>
+        <label class="switch"><input type="checkbox" id="sepLF"> Envelope the low-frequency run as its own case</label>
+        <div class="ctrl"><label for="bands"><span>Band resolution</span><b id="bandsV">8 bands</b></label><input type="range" id="bands" min="3" max="24" step="1" value="8"></div>
+        <div class="readout">
+          <div><b id="gRun"> </b><span>Worst run Grms</span></div>
+          <div class="hot"><b id="gEnv"> </b><span>Envelope Grms</span></div>
+          <div><b id="gRat"> </b><span>Conservatism</span></div>
+        </div>
+        <p class="note" style="margin-top:12px">Synthetic data generated in your browser, not Rocket Lab data. Coarse bands are simple and conservative; fine bands follow the data more closely. Bounding a strong tone together with broadband runs raises the whole envelope.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<div class="snap">
+<!-- ===================== CAPABILITIES ===================== -->
+<section class="block" id="capabilities">
   <div class="wrap">
-    <div class="cell"><span class="k">Degree</span><span class="v">M.S. ME · UF</span></div>
-    <div class="cell"><span class="k">Graduate GPA</span><span class="v lit" data-count="4.00" data-dec="2">4.00</span></div>
-    <div class="cell"><span class="k">Clearance</span><span class="v">Eligible</span></div>
-    <div class="cell"><span class="k">Available</span><span class="v">2026</span></div>
-  </div>
-</div>
-
-<section class="section" id="capabilities">
-  <div class="wrap">
-    <div class="shead">
-      <span class="eyebrow">What I do</span>
-      <h2>The full loop, from concept to tested hardware</h2>
-      <p>I follow a design through the full cycle, from early sizing to simulation to test, and I'm candid about what each result does and does not prove.</p>
+    <div class="sec-head rv">
+      <div><div class="cut"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4 H14 V17"/><polygon points="9,14 14,21 19,14"/></svg><span>Capabilities</span></div><h2>Skills and where they are shown</h2></div>
+      <p>Select a skill to see the work that shows it, with links to each project.</p>
     </div>
-    <div class="caps">
-      <div class="capc"><span class="n">01</span><h3>Design</h3><p>SolidWorks and Fusion 360, DFM/DFA, tolerance analysis, GD&amp;T per ASME Y14.5, BOMs, and Pugh-chart concept selection.</p></div>
-      <div class="capc"><span class="n">02</span><h3>Analyze</h3><p>Abaqus nonlinear, contact, hyperelastic, and plastic FEA, ANSYS static structural, mesh convergence, and hand calcs the FEA only confirms.</p></div>
-      <div class="capc"><span class="n">03</span><h3>Build</h3><p>Manual mill and lathe machining to 0.001 in, FDM printing, dimensional inspection, and drawing packages built to print.</p></div>
-      <div class="capc"><span class="n">04</span><h3>Test</h3><p>LabVIEW and NI DAQ functional testing, protocol development, thermal-fluid system sizing, and MATLAB numerical methods.</p></div>
+    <div class="capgrid rv">
+      <div class="caplist" id="capList" role="tablist" aria-label="Capabilities"></div>
+      <div class="panel capview" id="capView" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="work">
+<!-- ===================== PROJECT INDEX ===================== -->
+<section class="block band" id="work">
   <div class="wrap">
-    <div class="shead">
-      <span class="eyebrow">Selected work</span>
-      <h2>Seven projects, each with the result that actually mattered</h2>
-      <p>Skim the outcome and the headline number. Open a breakdown when you want the engineering, including what fell short.</p>
+    <div class="sec-head rv">
+      <div><div class="cut"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4 H14 V17"/><polygon points="9,14 14,21 19,14"/></svg><span>Projects</span></div><h2>Project case studies</h2></div>
+      <p>Each project covers the objective, approach, results, validation and limitations. Interactive panels use the actual project results.</p>
     </div>
-
-    <!-- 01 DIGEST -->
-    <article class="proj" id="p1">
-      <div class="proj-top">
-        <div>
-          <div class="idx"><b>01</b> / Senior design capstone · Thermal &amp; mechanical</div>
-          <h3>Cow Rumen Digestion Simulator</h3>
-          <p class="outcome">Digest-A-Bull is an instrumented, sealed benchtop bioreactor that recreates a cow's rumen so an agricultural lab can run repeatable anaerobic-fermentation studies. As mechanical design lead on a 10-person capstone I owned the heating, the mixing, and the sealed glass vessel and lid. PID-controlled immersion heaters held the culture to <b>within 0.1 °C of setpoint</b> from 30 to 50 °C, the impeller I sized kept corn-syrup-thick fluid turning at speed, and the enclosure passed an IPX-5 water-ingress test, the conditions a usable rumen simulation depends on.</p>
-          <div class="metric"><span class="v">±0.1<span class="u"> °C</span></span><span class="l">Steady-state temperature control via PID, across 30 to 50 °C.</span></div>
-          <div class="tags"><span class="tag">PID thermal control</span><span class="tag">Axial-flow mixing</span><span class="tag">IPX-5 sealing</span><span class="tag">Energy balance</span><span class="tag">Instrumentation</span><span class="tag">SolidWorks</span></div>
-        </div>
-        <div class="shotwrap"><figure class="shot"><img src="assets/digestv3/assembly.jpg" alt="CAD render of the complete rumen digestion simulator" loading="lazy" data-tag="Full simulator" data-cap="The complete simulator: a sealed borosilicate vessel with a motor-driven impeller and immersion heaters on an instrumented base, piped to a gas-collection bottle."><figcaption class="cap"><span>Full assembly</span><span>SolidWorks</span></figcaption></figure></div>
-      </div>
-      <details class="more"><summary class="more-t"><span class="ic" aria-hidden="true"></span><span class="o">Show full breakdown</span><span class="c">Hide breakdown</span></summary>
-        <div class="more-in"><div class="dgrid">
-          <div>
-            <div class="blk"><h4>The problem</h4><p>Rumen-fermentation studies only give valid data if the biology is held steady, and the client's needs were specific: hold temperature close to setpoint and reach it within an hour, keep thick, settling contents mixing at a set speed, and stay sealed and anaerobic while logging temperature, pressure, methane, and pH. The team selected each subsystem with Pugh-chart trade studies across competing concepts; I took the heating, the mixing, and the vessel.</p></div>
-            <div class="blk"><h4>Approach</h4><p>I sized the heaters from a lumped energy balance: bringing the charge from 20 to 50 °C takes about 188.5 kJ, which I covered with two submerged rods totaling 150 W under PID control, while a thermal-resistance model of the lid, walls, and base set the expected heat-up time. For mixing I sized a pitched-blade, axial-flow impeller and its shaft from the Reynolds number and torque in roughly corn-syrup-viscosity fluid, driven by a 12 V motor under proportional speed control. The vessel is borosilicate glass with a sealed lid carrying a pressure-relief path and ports for a PT100 probe, differential pressure, methane (MQ-4), and pH.</p>
-              <div class="eq"><div class="tex" data-tex="m\,c_p\,\dfrac{dT}{dt} = Q_{\text{heater}} - q_{\text{lid}} - q_{\text{walls}} - q_{\text{base}}"></div><small>Lumped vessel energy balance used to size the heater duty, about 188.5 kJ to bring the charge to 50 °C, before any hardware existed.</small></div>
-            </div>
-            <div class="blk"><h4>Key tradeoffs</h4><ul class="lst">
-              <li><b>Immersion rods over a jacket or unit heater</b>: the legacy unit heater scorched the fluid boundary layer; two submerged rods add heat gently below the fluid line and keep working if one fails.</li>
-              <li><b>Pitched-blade axial impeller over radial</b>: axial flow moves thick contents top to bottom to keep solids suspended, rather than just spinning the surface.</li>
-              <li><b>Borosilicate glass with 316L wetted internals</b>: scientists needed to see the contents were actually mixing, and both materials shrug off constant immersion.</li>
-            </ul></div>
-          </div>
-          <div>
-            <div class="blk"><h4>Results</h4><div class="statline">
-              <div class="stat"><span class="v lit">±0.1 °C</span><span class="l">Steady-state hold, 30 to 50 °C</span></div>
-              <div class="stat"><span class="v">~1.5 rpm</span><span class="l">Mixing error at setpoint, 3000 cP</span></div>
-              <div class="stat"><span class="v">IPX-5</span><span class="l">Passed water-ingress test</span></div>
-              <div class="stat"><span class="v">4 signals</span><span class="l">Temp, pressure, methane, pH</span></div></div>
-              <div class="fstrip">
-                <figure class="shot"><img src="assets/digestv3/heater.png" alt="One of two immersion heater rods" loading="lazy" data-tag="Heating subsystem" data-cap="One of the two 75 W immersion heater rods I selected and packaged, threaded into the lid below the fluid line for gentle, even heat input."><figcaption class="cap"><span>Heating</span><span>2 × 75 W, PID</span></figcaption></figure>
-                <figure class="shot"><img src="assets/digestv3/mixing.png" alt="Axial-flow impeller and draft-tube mixing schematic" loading="lazy" data-tag="Mixing subsystem" data-cap="The mixing design I sized: a pitched-blade, axial-flow impeller with a draft tube to suspend solids and mix uniformly in high-viscosity contents."><figcaption class="cap"><span>Mixing</span><span>Axial-flow impeller</span></figcaption></figure>
-              </div></div>
-            <div class="blk"><h4>Validation and limits</h4>
-              <ul class="lst go"><li>Temperature validated against a written protocol at five setpoints from 30 to 50 °C: steady-state error stayed between 0.04 and 0.10 °C, cross-checked against a separate thermometer.</li><li>Mixing held within about 1.5 rpm of setpoint at 100 and 120 rpm with under 1 rpm of spread, confirmed by tachometer; the sealed unit passed an IPX-5 water-ingress test.</li></ul>
-              <ul class="lst warn" style="margin-top:8px"><li>Temperature precision floored near 0.1 °C, a limit of the sensors rather than the controller; reaching 0.01 °C would need better instrumentation.</li><li>In 3000 cP fluid the motor was torque-limited and could not reach its 150 rpm top speed, holding about 142, and the methane sensor saturates at 10,000 ppm; both are the first items for a next revision.</li></ul>
-            </div>
-          </div>
-        </div></div>
-      </details>
-    </article>
-
-    <!-- 02 GASKET -->
-    <article class="proj" id="p2">
-      <div class="proj-top">
-        <div>
-          <div class="idx"><b>02</b> / Graduate FEA · Nonlinear and contact</div>
-          <h3>Engine Gasket Hyperelastic FEA</h3>
-          <p class="outcome">An engine head gasket seals by being crushed, but rubber's large-strain, nearly-incompressible behavior makes that hard to predict. Solo, I calibrated a hyperelastic model from real tension, shear, and biaxial test data (Ogden N=2, <b>R² 0.9629</b>, beating Mooney-Rivlin), ran the full nonlinear contact compression in Abaqus, and found the original section left a 2.22 mm gap with pressure spiking at the crowns, an open leak path. I reshaped the cross-section so it seals fully, gap to zero, with pressure spread evenly across the face.</p>
-          <div class="metric"><span class="v">2.22 → 0<span class="u"> mm</span></span><span class="l">Seal gap, closed by the redesign, with uniform contact pressure.</span></div>
-          <div class="tags"><span class="tag">Hyperelasticity</span><span class="tag">Frictional contact</span><span class="tag">Mesh convergence</span><span class="tag">Shape redesign</span><span class="tag">Abaqus</span><span class="tag">MATLAB</span></div>
-        </div>
-        <div class="shotwrap"><figure class="shot"><img src="assets/gasket/mises-final.jpg" alt="Abaqus von Mises contour of the optimized gasket" loading="lazy" data-tag="von Mises, redesigned gasket" data-cap="The redesigned gasket fully compressed: von Mises stress, Ogden N=2 model, CPE4RH hybrid plane-strain elements in Abaqus."><figcaption class="cap"><span>von Mises, final</span><span>Ogden N=2 · Abaqus</span></figcaption></figure></div>
-      </div>
-      <details class="more"><summary class="more-t"><span class="ic" aria-hidden="true"></span><span class="o">Show full breakdown</span><span class="c">Hide breakdown</span></summary>
-        <div class="more-in"><div class="dgrid">
-          <div>
-            <div class="blk"><h4>The problem</h4><p>The head moves down 12.6 mm onto the rubber gasket with friction on every contact, including the gasket against itself. Rubber is nearly incompressible and strains far past the linear range, so the job is nonlinear in material, geometry, and contact at once, and the as-given shape never seals: it leaves a 2.2246 mm gap with contact pressure concentrated at the crowns.</p></div>
-            <div class="blk"><h4>Approach</h4><p>From simple-tension, planar-shear, and biaxial test data I fit Mooney-Rivlin and second-order Ogden models by least squares in MATLAB, and chose Ogden N=2 on three error measures (SSE, RMSE, R²). In Abaqus I used CPE4RH plane-strain hybrid elements (a mixed pressure-displacement formulation that avoids volumetric locking on incompressible rubber), confirmed a medium mesh by convergence, then reshaped the section: a 25 mm bulb arc, a 4 mm bulb fillet, and base fillets cut from 3.2 to 2 mm. I ran it as a static step with geometric nonlinearity on and light automatic stabilization, sized to at least 20 load increments so the contact progressed without the solve failing.</p>
-              <div class="eq"><div class="tex" data-tex="W = \sum_{p=1}^{2} \dfrac{\mu_p}{\alpha_p}\left(\lambda_1^{\alpha_p} + \lambda_2^{\alpha_p} + \lambda_3^{\alpha_p} - 3\right)"></div><small>Ogden N=2 strain-energy density, four constants identified from the test data.</small></div>
-            </div>
-            <div class="blk"><h4>Key tradeoffs</h4><ul class="lst">
-              <li><b>Ogden N=2 over Mooney-Rivlin</b>: closer fit on all three deformation modes (R² 0.9629 vs 0.9105), especially the stiffening at large stretch.</li>
-              <li><b>CPE4RH hybrid over standard elements</b>: pure-displacement elements lock on near-incompressible rubber and report false stresses.</li>
-              <li><b>Reshape the section over raising preload</b>: closes the gap at the same 12.6 mm travel without adding bolt load to the joint.</li>
-              <li><b>Accept about 200 N more reaction force for a full seal</b>: the larger crown pushes back harder at the same travel, a fair trade since closing the gap is the gasket's whole job.</li>
-            </ul></div>
-          </div>
-          <div>
-            <div class="blk"><h4>Results</h4><div class="statline">
-              <div class="stat"><span class="v lit">2.22 → 0 mm</span><span class="l">Seal gap closed</span></div>
-              <div class="stat"><span class="v">0.9629</span><span class="l">Ogden N=2 fit R²</span></div>
-              <div class="stat"><span class="v">0.21%</span><span class="l">Stress change, med to fine mesh</span></div></div>
-              <div class="fstrip">
-                <figure class="shot"><img src="assets/gasket/pressure-initial.jpg" alt="Contact pressure on the original gasket" loading="lazy" data-tag="Original: leak path" data-cap="Original section: contact pressure spikes at the crowns and a 2.22 mm gap remains, an open leak path."><figcaption class="cap"><span>Original</span><span>Pressure at crowns</span></figcaption></figure>
-                <figure class="shot"><img src="assets/gasket/pressure-final.jpg" alt="Contact pressure on the redesigned gasket" loading="lazy" data-tag="Redesigned: sealed" data-cap="Redesigned section: the gap closes and contact pressure spreads uniformly across the sealing face."><figcaption class="cap"><span>Redesigned</span><span>Uniform pressure</span></figcaption></figure>
-              </div></div>
-            <div class="blk"><h4>Validation and limits</h4>
-              <ul class="lst go"><li>Model checked against all three independent test modes, not only the one it was fit to.</li><li>Mesh convergence quantified (0.21% from medium to fine) before trusting peak stresses.</li><li>Reaction force rose nonlinearly with displacement, confirming a hyperelastic model was necessary; a linear material would have mispredicted the load.</li></ul>
-              <ul class="lst warn" style="margin-top:8px"><li>2D plane-strain idealization; a 3D segment would capture end effects at the corners.</li><li>No thermal or time-dependent (viscoelastic) behavior, which a hot, long-life gasket would see.</li></ul>
-            </div>
-          </div>
-        </div></div>
-      </details>
-    </article>
-
-    <!-- 03 DEEP DRAWING -->
-    <article class="proj" id="p3">
-      <div class="proj-top">
-        <div>
-          <div class="idx"><b>03</b> / Graduate FEA · Plasticity and forming</div>
-          <h3>Deep Drawing Forming Simulation</h3>
-          <p class="outcome">Deep drawing stamps a flat sheet into a shaped part, and the force clamping the sheet sets a real tradeoff: too little and it wrinkles and springs back, too much and it thins or tears, and the press must be sized for it. Following the NUMIFORM benchmark, I built the full four-step forming simulation in Abaqus (shell elements, frictional contact, springback after the tools release) at two clamping forces. It quantified the tradeoff: the heavy binder cut springback but cost <b>5× the press force</b> (648 to 3161 N) and 11.22% wall thinning versus 2.11%.</p>
-          <div class="metric"><span class="v">5<span class="u">×</span></span><span class="l">Punch-force swing across the binder tradeoff, 648 to 3161 N.</span></div>
-          <div class="tags"><span class="tag">Elastic-plastic FEA</span><span class="tag">Springback</span><span class="tag">S4R shells</span><span class="tag">Quarter symmetry</span><span class="tag">NUMIFORM</span><span class="tag">Abaqus</span></div>
-        </div>
-        <div class="shotwrap"><figure class="shot"><img src="assets/v3/dd-mises.png" alt="Deformed steel blank with von Mises contour at maximum punch stroke" loading="lazy" data-tag="von Mises at full stroke" data-cap="The drawn blank at full 70 mm punch stroke, von Mises stress, 8.8 kN binder case (Abaqus)."><figcaption class="cap"><span>von Mises, 70 mm</span><span>Abaqus</span></figcaption></figure></div>
-      </div>
-      <details class="more"><summary class="more-t"><span class="ic" aria-hidden="true"></span><span class="o">Show full breakdown</span><span class="c">Hide breakdown</span></summary>
-        <div class="more-in"><div class="dgrid">
-          <div>
-            <div class="blk"><h4>The problem</h4><p>A 350 by 35 by 0.78 mm steel blank is drawn 70 mm into a die. Forming runs fail two ways: contact-driven non-convergence, and results that ignore the elastic springback that sets the real part shape once the tools release. The model had to capture both, at two binder forces, following the standard NUMIFORM benchmark so the results are comparable.</p></div>
-            <div class="blk"><h4>Approach</h4><p>I modeled the blank with S4R reduced-integration shells (a quarter of it, using two symmetry planes) and the punch, holder, and die as analytical rigid surfaces. Loading ran as four deliberate steps, seat the holder, apply binder force, drive the 70 mm stroke, then deactivate the tools for springback, so each contact state was established before the next loaded it. Plasticity used linear isotropic hardening.</p>
-              <div class="eq"><div class="tex" data-tex="\sigma = \sigma_Y + H\,\varepsilon_p, \quad \sigma_Y = 167\,\text{MPa}, \;\; H = 614.6\,\text{MPa}"></div><small>Linear isotropic hardening, with friction coefficient μ = 0.14 on the contacts.</small></div>
-            </div>
-            <div class="blk"><h4>Key tradeoffs</h4><ul class="lst">
-              <li><b>S4R shells over solid elements</b>: the blank is 450 times longer than it is thick, so shells capture bending and thinning at a fraction of the cost.</li>
-              <li><b>Analytical rigid tooling</b>: tool flex is negligible next to the blank's plasticity, and it removes a contact-stiffness unknown.</li>
-              <li><b>Four steps over one</b>: seating binder contact before punch travel is what stops the rigid-body modes that crash forming runs.</li>
-            </ul></div>
-          </div>
-          <div>
-            <div class="blk"><h4>Results</h4><div class="statline">
-              <div class="stat"><span class="v lit">11.22 / 2.11%</span><span class="l">Max thinning, 8.8 vs 1.25 kN</span></div>
-              <div class="stat"><span class="v">12.74 / 1.34 mm</span><span class="l">Blank elongation, 8.8 vs 1.25 kN</span></div>
-              <div class="stat"><span class="v">3161 / 648 N</span><span class="l">Peak punch force</span></div>
-              <div class="stat"><span class="v">70 mm</span><span class="l">Punch stroke, both cases</span></div></div>
-              <div class="fstrip">
-                <figure class="shot"><img src="assets/deepdraw/thickness.png" alt="Section thickness versus position for both binder forces" loading="lazy" data-tag="Wall thinning" data-cap="Wall thickness along the part at full stroke: the heavy binder thins the wall far more than the light one."><figcaption class="cap"><span>Thinning</span><span>Both cases</span></figcaption></figure>
-                <figure class="shot"><img src="assets/v3/dd-spring.png" alt="Blank shape after springback, heavy binder" loading="lazy" data-tag="Springback, heavy binder" data-cap="After the tools release: with the 8.8 kN binder the blank holds its formed shape, springing back only slightly from the target."><figcaption class="cap"><span>Springback</span><span>8.8 kN</span></figcaption></figure>
-              </div></div>
-            <div class="blk"><h4>Validation and limits</h4>
-              <ul class="lst go"><li>Punch reaction cross-checked two ways, history output versus summed field reactions (647.3 vs 647.8 N).</li><li>Deformed shapes mirrored across the symmetry planes and checked for false constraint at the edges.</li></ul>
-              <ul class="lst warn" style="margin-top:8px"><li>Isotropic hardening misses the Bauschinger effect on the reverse bend at the die radius; kinematic hardening would sharpen springback.</li><li>No sheet anisotropy or forming-limit check, both of which matter for a real production blank.</li></ul>
-            </div>
-          </div>
-        </div></div>
-      </details>
-    </article>
-
-    <!-- 04 WALKER -->
-    <article class="proj" id="p4">
-      <div class="proj-top">
-        <div>
-          <div class="idx"><b>04</b> / Mechanical design project</div>
-          <h3>No-Slip Walker, Fall Prevention</h3>
-          <p class="outcome">The No-Slip Walker is a smart rollator that senses a fall and locks to arrest it. I owned the structural side: the frame and locking mechanism, the stress analysis, the FMEA-driven material choice (6061-T6), and the GD&amp;T drawings. The analysis did its real job by exposing a problem, under the bounding 294.7 lbf handle load the upper frame reaches yield at a <b>factor of safety of 1.00</b>, no margin, so I flagged it as the redesign priority and the basis for a safe weight limit.</p>
-          <div class="metric"><span class="v" data-count="294.7" data-dec="1">294.7<span class="u"> lbf</span></span><span class="l">Load at which the upper frame yields, the binding limit my analysis set (hand calc matched the FEA).</span></div>
-          <div class="tags"><span class="tag">Structural FEA</span><span class="tag">ANSYS</span><span class="tag">Hand-calc cross-check</span><span class="tag">FMEA</span><span class="tag">6061-T6</span><span class="tag">GD&amp;T</span></div>
-        </div>
-        <div class="shotwrap"><figure class="shot"><img src="assets/walker/fea-upper.jpg" alt="Von Mises stress of the walker upper frame under handle loading" loading="lazy" data-tag="Upper frame, the critical member" data-cap="The upper frame under the worst-case handle load: peak stress at the handle joint reaches the 6061-T6 yield, a factor of safety of only 1.00."><figcaption class="cap"><span>Upper frame, critical</span><span>ANSYS</span></figcaption></figure></div>
-      </div>
-      <details class="more"><summary class="more-t"><span class="ic" aria-hidden="true"></span><span class="o">Show full breakdown</span><span class="c">Hide breakdown</span></summary>
-        <div class="more-in"><div class="dgrid">
-          <div>
-            <div class="blk"><h4>The problem</h4><p>A fall happens faster than a user can react, so the walker has to detect and arrest it, which means the frame can suddenly be loaded like a structure, not a walking aid. My job was to prove the frame survives a conservative worst case, choose a material that is strong, light, and corrosion-resistant, and release manufacturable GD&amp;T drawings, while finding any member that does not have enough margin.</p></div>
-            <div class="blk"><h4>Approach</h4><p>I ran ANSYS static structural analysis on all five load-bearing members under two bounding cases, standing (full load through the handles) and seated, then cross-checked the critical result with a hand calculation. The bounding handle case puts the user's entire weight through the handles, which is conservative on purpose, so a member that passes here is safe in normal use.</p>
-              <div class="eq"><div class="tex" data-tex="\text{FOS} = \dfrac{\sigma_{\text{yield}}}{\sigma_{vM,\max}}, \qquad \text{upper frame: } \text{FOS} = 1.00"></div><small>Factor of safety per member from the ANSYS peak von Mises stress against the 6061-T6 yield.</small></div>
-            </div>
-            <div class="blk"><h4>Key tradeoffs</h4><ul class="lst">
-              <li><b>6061-T6 over steel or polymer</b>: the FMEA ranked stiffness-per-weight and corrosion highest; aluminum carries the load without daily lifting weight, and machines cleanly.</li>
-              <li><b>Conservative handle load over gait loads</b>: the fall event, not normal walking, is the design driver, so I sized to it.</li>
-              <li><b>FEA plus a hand calc</b>: the closed-form check confirmed the critical number rather than trusting one contour plot.</li>
-            </ul></div>
-          </div>
-          <div>
-            <div class="blk"><h4>Results</h4><div class="statline">
-              <div class="stat"><span class="v">5</span><span class="l">Frame members analyzed, 2 load cases</span></div>
-              <div class="stat"><span class="v warn">FOS 1.00</span><span class="l">Upper frame, no margin (flagged)</span></div>
-              <div class="stat"><span class="v">294.7 lbf</span><span class="l">Hand-calc yield load = FEA</span></div></div>
-              <div class="fstrip">
-                <figure class="shot"><img src="assets/walker/hero.jpg" alt="CAD render of the No-Slip Walker" loading="lazy" data-tag="No-Slip Walker" data-cap="The full walker: frame, seat, handles, and the stowed locking mechanism that engages on a detected fall (Fusion 360)."><figcaption class="cap"><span>Full walker</span><span>Fusion 360</span></figcaption></figure>
-                <figure class="shot"><img src="assets/walker/drawing.png" alt="GD&T detail drawing of a bracket" loading="lazy" data-tag="GD&amp;T drawing" data-cap="A released detail drawing per ASME Y14.5, with datums, position tolerances, and inspection callouts."><figcaption class="cap"><span>GD&amp;T drawing</span><span>ASME Y14.5</span></figcaption></figure>
-              </div></div>
-            <div class="blk"><h4>Validation and limits</h4>
-              <ul class="lst go"><li>The four other members carry healthy margin (FOS roughly 1.7 to 19), and the hand calc agreed with the FEA on the critical one.</li><li>Even the upper frame is comfortable seated (FOS over 200); only the bounding standing-handle case drives it to the limit, which is exactly why that case is the design driver.</li></ul>
-              <ul class="lst warn" style="margin-top:8px"><li><b>The upper frame is not acceptable as drawn:</b> a factor of safety of 1.00 leaves no margin, so it needs a gusset or larger section, or a published weight limit, before use.</li><li>Static analysis only; a real fall is dynamic and would apply an impact factor above the static load.</li></ul>
-            </div>
-          </div>
-        </div></div>
-      </details>
-    </article>
-
-    <!-- 05 PUMP -->
-    <article class="proj" id="p5">
-      <div class="proj-top">
-        <div>
-          <div class="idx"><b>05</b> / Fluid mechanics · hydraulic system design</div>
-          <h3>Centrifugal Pump and Piping System</h3>
-          <p class="outcome">A hydraulic press needed oil delivered at 30 to 40 GPM and 50 psia, and the task was to design the whole loop around it: size the pump, size the return line, decide whether the oil could drain back to the tank under gravity alone, specify a throttling valve, and keep the cost reasonable. I built the head budget term by term to a <b>total dynamic head of 36.0 m (118 ft)</b> and chose a 3 hp pump whose curve clears it, showed the return runs on gravity with no second pump, and sized a globe valve to the exact flow coefficient the system needs.</p>
-          <div class="metric"><span class="v" data-count="36.0" data-dec="1">36.0<span class="u"> m</span></span><span class="l">Total dynamic head the pump must supply, summed term by term.</span></div>
-          <div class="tags"><span class="tag">Energy balance</span><span class="tag">Darcy-Weisbach</span><span class="tag">Reynolds regime</span><span class="tag">Valve sizing (Cv)</span><span class="tag">Iterative MATLAB</span><span class="tag">Pump selection</span></div>
-        </div>
-        <div class="shotwrap"><figure class="shot"><img src="assets/v3/pump-system.svg" alt="Schematic of the pump and piping system from supply tank to hydraulic press" loading="lazy" data-tag="System overview" data-cap="The system I sized: supply tank, 3 hp pump, a discharge line with three elbows and a globe valve into the press at 50 psia, and a 2 in gravity return that needs no second pump."><figcaption class="cap"><span>System overview</span><span>Schematic</span></figcaption></figure></div>
-      </div>
-      <details class="more"><summary class="more-t"><span class="ic" aria-hidden="true"></span><span class="o">Show full breakdown</span><span class="c">Hide breakdown</span></summary>
-        <div class="more-in"><div class="dgrid">
-          <div>
-            <div class="blk"><h4>The problem</h4><p>A press that needs a steady 30 to 40 GPM at 50 psia sets off a chain of decisions. The pump can only be chosen once you know the total head it must overcome, and that head turns out to be dominated by the pressurized press, not the plumbing. The return side is a separate question: can gravity carry the oil back to the tank, or is a second pump required? And the valve has to hold the flow in band without throwing away pressure. Get the flow regime wrong and every friction term, and the whole selection, goes with it.</p></div>
-            <div class="blk"><h4>Approach</h4><p>I wrote a mechanical energy balance between the supply tank and the press and summed every head: the 50 psia pressure rise, the elevation change, pipe friction from Darcy-Weisbach, fitting losses from tabulated K-factors, and the kinetic term. I checked the Reynolds number in both lines first, found them below 4000, and used the laminar relation f = 64/Re instead of a turbulent correlation. For the return line I wrote a MATLAB loop that sweeps pipe diameter, solving for velocity, Reynolds number, friction factor, and head loss, then a new velocity from Torricelli's equation under a relaxation factor, iterating until the velocity settled within 1 percent. The valve I sized from the real discharge velocity and loss coefficient rather than an assumed pressure drop.</p>
-              <div class="eq"><div class="tex" data-tex="H_{\text{pump}} = \dfrac{\Delta p}{\rho g} + \Delta z + h_f + h_{\text{minor}} + \Delta\!\left(\dfrac{V^2}{2g}\right)"></div><small>Total dynamic head, with f = 64/Re used after the laminar regime check. The 50 psia pressure head alone is 28.5 m of the 36.0 m total.</small></div>
-              <div class="eq"><div class="tex" data-tex="C_v = Q\sqrt{\dfrac{\text{SG}}{\Delta p}} \;\;\Rightarrow\;\; C_v \approx 29"></div><small>Valve flow coefficient from the 6.3 ft/s discharge velocity and a globe-valve K of 7.1, a 1.65 psi drop at 40 GPM.</small></div>
-            </div>
-            <div class="blk"><h4>Key tradeoffs</h4><ul class="lst">
-              <li><b>Gravity return over a pumped return</b>: any line 2 in or larger drains under the 8 ft of available head, so a second pump, its controls, and its maintenance all come off the bill.</li>
-              <li><b>2 in return over a larger pipe</b>: 2 in is the smallest size that still drains by gravity, which holds down pipe cost; the tradeoff is that the margin thins as the tank empties.</li>
-              <li><b>Laminar f = 64/Re over a turbulent correlation</b>: the regime check came first, so the friction head is trustworthy.</li>
-              <li><b>Catalog pump and Cv-matched valve over custom parts</b>: both meet the duty point with margin and are easy to source.</li>
-            </ul></div>
-          </div>
-          <div>
-            <div class="blk"><h4>Results</h4><div class="statline">
-              <div class="stat"><span class="v lit">36.0 m</span><span class="l">Total dynamic head (118 ft)</span></div>
-              <div class="stat"><span class="v">3 hp</span><span class="l">Pump clears 36.6 m at 40 GPM</span></div>
-              <div class="stat"><span class="v">2 in</span><span class="l">Return drains by gravity, no pump</span></div>
-              <div class="stat"><span class="v">Cv 29</span><span class="l">Globe valve, exact catalog match</span></div></div>
-              <div class="fstrip">
-                <figure class="shot"><img src="assets/pump/tdh.png" alt="Total dynamic head budget by contribution" loading="lazy" data-tag="Head budget" data-cap="The total-dynamic-head budget by source: the pressure term alone is 28.5 m of the 36.0 m total, and the selected pump delivers 36.6 m at 40 GPM."><figcaption class="cap"><span>Head budget</span><span>118 ft</span></figcaption></figure>
-                <figure class="shot"><img src="assets/pump/return.png" alt="Gravity flow capacity versus return pipe size" loading="lazy" data-tag="Return line" data-cap="Return-line sweep: every pipe 2 in or larger loses less than the 8 ft of available head, so the oil drains back to the tank by gravity, no second pump needed."><figcaption class="cap"><span>Return line</span><span>Gravity-fed</span></figcaption></figure>
-              </div></div>
-            <div class="blk"><h4>Validation and limits</h4>
-              <ul class="lst go"><li>Pump checked against the manufacturer's published curve: 36.6 m at 40 GPM clears the 36.0 m requirement.</li><li>Return-line sweep confirmed every diameter 2 in and up loses less than the 8 ft of available head, so it drains by gravity.</li><li>Valve coefficient matched to a real catalog part, a Honeywell globe valve at Cv 29, integrated into the 2 in line with reducing bushings.</li></ul>
-              <ul class="lst warn" style="margin-top:8px"><li>Steady-state only; startup transients and water hammer on valve closure are not captured.</li><li>The 2 in return sits close to the available-head limit, so the gravity margin thins as the tank drains, and a few minor losses were neglected, which makes the real loss slightly higher.</li><li>Suction-side cavitation margin (NPSH) is the next check before purchase.</li></ul>
-            </div>
-          </div>
-        </div></div>
-      </details>
-    </article>
-
-    <!-- 06 AIR ENGINE -->
-    <article class="proj" id="p6">
-      <div class="proj-top">
-        <div>
-          <div class="idx"><b>06</b> / Manufacturing · Machining and drawings</div>
-          <h3>Air Engine, Built and Documented</h3>
-          <p class="outcome">A compressed-air piston engine, machined from raw stock and assembled to actually run, plus the slicer attachment it drives. On a manufacturing-lab team I owned the machining and the documentation. I cut the piston, block, and flywheel on manual mills and lathes, holding the running fits to <b>0.001 in</b>, the difference between an engine that runs and one that binds or leaks, authored the assembly, exploded, and detail drawings with the BOM through revisions, and inspected every critical dimension before assembly.</p>
-          <div class="metric"><span class="v">0.001<span class="u"> in</span></span><span class="l">Tolerance held on the critical running fits, on manual machines.</span></div>
-          <div class="tags"><span class="tag">Manual mill &amp; lathe</span><span class="tag">Drawing package</span><span class="tag">BOM</span><span class="tag">Dimensional inspection</span><span class="tag">SolidWorks</span></div>
-        </div>
-        <div class="shotwrap"><figure class="shot"><img src="assets/airengine/exploded.png" alt="Exploded view drawing of the air engine" loading="lazy" data-tag="Exploded view" data-cap="The exploded-view drawing I authored, with every component ballooned and keyed to the bill of materials."><figcaption class="cap"><span>Exploded view</span><span>Keyed to BOM</span></figcaption></figure></div>
-      </div>
-      <details class="more"><summary class="more-t"><span class="ic" aria-hidden="true"></span><span class="o">Show full breakdown</span><span class="c">Hide breakdown</span></summary>
-        <div class="more-in"><div class="dgrid">
-          <div>
-            <div class="blk"><h4>The problem</h4><p>An air engine only runs if the parts truly fit: the piston has to slide in its bore without binding or leaking, the flywheel has to seat true, and every interface has to land in tolerance on a manual machine, with no CNC compensation and no spare stock. The drawings also had to be good enough for someone else to rebuild it.</p></div>
-            <div class="blk"><h4>Approach</h4><p>I assigned tolerances by function, not by habit: the piston-bore running fit and the shaft seats carry 0.001 in because leakage and runout live there, while non-mating features carry open tolerances so machining time goes where it matters. I wrote each part's process plan, facing, turning, drilling, boring, milling, before touching stock, and fed inspection results back into drawing revisions.</p></div>
-            <div class="blk"><h4>Key tradeoffs</h4><ul class="lst">
-              <li><b>Tight only at the fits, open elsewhere</b>: tolerancing everything tightly multiplies machine time and scrap with no benefit.</li>
-              <li><b>Drill then single-point bore over drill or ream</b>: boring corrects drill wander and hits location and diameter together.</li>
-              <li><b>Revision-lettered drawings over redlines</b>: the package stays matched to the parts on the bench, the discipline production demands.</li>
-            </ul></div>
-          </div>
-          <div>
-            <div class="blk"><h4>Results</h4><div class="statline">
-              <div class="stat"><span class="v lit">0.001 in</span><span class="l">Critical fits, manual machines</span></div>
-              <div class="stat"><span class="v">8+</span><span class="l">Drawing sheets, through revisions</span></div>
-              <div class="stat"><span class="v">Ran</span><span class="l">On shop air, as assembled</span></div></div>
-              <div class="fstrip">
-                <figure class="shot"><img src="assets/airengine/assembly.png" alt="Assembly isometric drawing of the engine and slicer" loading="lazy" data-tag="Assembly drawing" data-cap="The full assembly isometric of the engine and its slicer attachment."><figcaption class="cap"><span>Assembly</span><span>Isometric</span></figcaption></figure>
-                <figure class="shot"><img src="assets/airengine/piston-block.png" alt="Piston block detail drawing" loading="lazy" data-tag="Piston block" data-cap="The piston-block detail: the bored cylinder and ported faces that set the engine's running fit."><figcaption class="cap"><span>Piston block</span><span>Detail</span></figcaption></figure>
-              </div></div>
-            <div class="blk"><h4>Validation and limits</h4>
-              <ul class="lst go"><li>Every critical dimension measured and dispositioned before assembly; the finished engine ran on shop air.</li></ul>
-              <ul class="lst warn" style="margin-top:8px"><li>No surface-finish (Ra) callouts on the bore yet; specifying them would fully control the leakage path by drawing.</li><li>Inspection used hand metrology; CMM verification of the position tolerances is the production-grade follow-on.</li></ul>
-            </div>
-          </div>
-        </div></div>
-      </details>
-    </article>
-
-    <!-- 07 OPTIMAL CONTROL -->
-    <article class="proj" id="p7">
-      <div class="proj-top">
-        <div>
-          <div class="idx"><b>07</b> / Controls and numerical methods · MATLAB</div>
-          <h3>Optimal Control of Nonlinear Systems</h3>
-          <p class="outcome">Two control problems that break naive solvers, derived and coded from scratch. For a hyper-sensitive problem, whose solution grows and decays exponentially, I derived the exact answer by hand, then built an indirect multiple-shooting solver that matched it to <b>better than 4e-10</b> across six time horizons where simple single-shooting diverges. For a six-state robot arm with bounded torques, I wrote a direct optimizer that drove the minimum maneuver time from 12.14 s down to 9.63 s.</p>
-          <div class="metric"><span class="v">&lt; 4e-10</span><span class="l">Terminal-state error against the exact solution, across all six horizons.</span></div>
-          <div class="tags"><span class="tag">Pontryagin principle</span><span class="tag">Multiple shooting</span><span class="tag">Direct shooting</span><span class="tag">Constrained optimization</span><span class="tag">MATLAB</span></div>
-        </div>
-        <div class="shotwrap"><figure class="shot"><img src="assets/control/ms-x.jpg" alt="Numerical solution versus the exact solution across six time horizons" loading="lazy" data-tag="My solver vs the exact solution" data-cap="The solution over time: my numerical result (solid) lands on the exact hand-derived answer (dashed) across all six horizons, including the long ones where a simple method fails."><figcaption class="cap"><span>Solver vs exact</span><span>6 cases</span></figcaption></figure></div>
-      </div>
-      <details class="more"><summary class="more-t"><span class="ic" aria-hidden="true"></span><span class="o">Show full breakdown</span><span class="c">Hide breakdown</span></summary>
-        <div class="more-in"><div class="dgrid">
-          <div>
-            <div class="blk"><h4>The problem</h4><p>Some optimal-control problems are numerically hostile: the equations that define the best trajectory grow and shrink exponentially, so a single shot from one end loses all accuracy by the other. The robot-arm problem is different, a minimum-time move of a nonlinear, six-state arm whose three motors are torque-limited, with no closed-form answer at all.</p></div>
-            <div class="blk"><h4>Approach</h4><p>I derived the optimality conditions from the Hamiltonian by hand, including the exact closed-form solution to use as a truth reference. I then split the time horizon into short intervals and solved them together (multiple shooting), keeping every integration well conditioned. For the robot arm I parameterized the torques and minimized the maneuver time directly, enforcing the torque limits at 200 points along each control.</p>
-              <div class="eq"><div class="tex" data-tex="H = L + \lambda^{\mathsf{T}} f, \qquad \dot{\lambda} = -\dfrac{\partial H}{\partial x}, \qquad u^{*} = \arg\min_{u} H"></div><small>Pontryagin minimum principle: the state and costate boundary-value problem, solved analytically, then numerically.</small></div>
-            </div>
-            <div class="blk"><h4>Key tradeoffs</h4><ul class="lst">
-              <li><b>Multiple shooting over single shooting</b>: short, well-conditioned intervals survive the exponential growth that destroys a single shot.</li>
-              <li><b>Direct method for the robot arm</b>: it handles the torque bounds and a free final time natively, where the indirect method gets brittle.</li>
-              <li><b>An exact reference over convergence alone</b>: comparing to the closed-form answer turns "it converged" into a measured error.</li>
-            </ul></div>
-          </div>
-          <div>
-            <div class="blk"><h4>Results</h4><div class="statline">
-              <div class="stat"><span class="v lit">&lt; 4e-10</span><span class="l">Terminal error, all six horizons</span></div>
-              <div class="stat"><span class="v">10 to 1000</span><span class="l">Time horizons solved</span></div>
-              <div class="stat"><span class="v">12.14 → 9.63 s</span><span class="l">Robot-arm minimum time</span></div></div>
-              <div class="fstrip">
-                <figure class="shot"><img src="assets/control/ms-lambda.jpg" alt="The unstable internal variable recovered across six horizons" loading="lazy" data-tag="The unstable variable, recovered" data-cap="The internal variable that makes this problem blow up numerically, recovered cleanly at every time horizon."><figcaption class="cap"><span>Unstable variable</span><span>Recovered</span></figcaption></figure>
-                <figure class="shot"><img src="assets/control/robot-x1.png" alt="Robot-arm joint angle converging to the minimum-time motion" loading="lazy" data-tag="Robot-arm motion" data-cap="The robot arm's joint angle over time, converging to the fastest possible motion as the optimizer refines the torques, reaching 9.63 s."><figcaption class="cap"><span>Robot-arm motion</span><span>Minimum time</span></figcaption></figure>
-              </div></div>
-            <div class="blk"><h4>Validation and limits</h4>
-              <ul class="lst go"><li>Numerical states, controls, and costates overlaid on the exact solution; the terminal constraint held to under 4e-10.</li></ul>
-              <ul class="lst warn" style="margin-top:8px"><li>The direct method gives an upper bound on the true minimum time; a collocation method would certify how close 9.63 s is to optimal.</li><li>The smooth control parameterization may round off a true bang-bang optimum, which an indirect pass could confirm.</li></ul>
-            </div>
-          </div>
-        </div></div>
-      </details>
-    </article>
-
+    <div class="filters rv" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="analysis">Structural &amp; FEA</button>
+      <button data-f="thermal">Thermal &amp; fluids</button>
+      <button data-f="hardware">Design &amp; build</button>
+      <button data-f="numerical">Numerical</button>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <a class="panel pcard wide rv" href="#digest" data-cat="thermal hardware">
+        <div class="thumb"><span class="bal">01</span><img src="assets/digestv3/assembly.jpg" alt="Rumen simulator assembly render" loading="lazy"></div>
+        <div class="body"><div class="no">Capstone · design lead · design, build, test</div><h3>Rumen digestion simulator</h3><p>Heated, stirred, sealed and instrumented vessel. Heaters sized from an energy balance, validated against a written test protocol.</p>
+        <div class="kpi"><b>±0.1 °C</b><span>PID hold, 30 to 50 °C · IPX-5 · setup cut to 79 min</span></div></div>
+      </a>
+      <a class="panel pcard rv" href="#gasket" data-cat="analysis">
+        <div class="thumb"><span class="bal">02</span><img src="assets/gasket/mises-final.jpg" alt="von Mises contour of the redesigned gasket" loading="lazy"></div>
+        <div class="body"><div class="no">Graduate FEA · nonlinear contact</div><h3>Engine head gasket FEA</h3><p>Calibrated rubber model, frictional self-contact, and a section redesign that closes the leak path.</p>
+        <div class="kpi"><b>2.22→0 mm</b><span>seal gap</span></div></div>
+      </a>
+      <a class="panel pcard rv" href="#walker" data-cat="analysis hardware">
+        <div class="thumb"><span class="bal">03</span><img src="assets/walker/fea-upper.jpg" alt="Upper frame stress contour" loading="lazy"></div>
+        <div class="body"><div class="no">Structural design · team</div><h3>Walker frame structural analysis</h3><p>Frame, mechanism and GD&amp;T drawings. Bounding load cases in ANSYS exposed a zero-margin member.</p>
+        <div class="kpi"><b>FOS 1.00</b><span>at 294.7 lbf, flagged</span></div></div>
+      </a>
+      <a class="panel pcard rv" href="#deepdraw" data-cat="analysis">
+        <div class="thumb"><span class="bal">04</span><img src="assets/deepdraw/mises-88.jpg" alt="Deep drawn blank stress" loading="lazy"></div>
+        <div class="body"><div class="no">Graduate FEA · plasticity</div><h3>Deep-drawing forming simulation</h3><p>Four-step forming run with springback, quantifying the binder-force tradeoff.</p>
+        <div class="kpi"><b>5×</b><span>punch force, 648 → 3161 N</span></div></div>
+      </a>
+      <a class="panel pcard rv" href="#airengine" data-cat="hardware">
+        <div class="thumb"><span class="bal">05</span><img src="assets/airengine/assembly.png" alt="Air engine assembly drawing" loading="lazy"></div>
+        <div class="body"><div class="no">Design &amp; manufacturing</div><h3>Air engine assembly</h3><p>Six aluminum parts machined on a manual lathe and knee mill, with the drawing package.</p>
+        <div class="kpi"><b>±0.01 mm</b><span>machined tolerance</span></div></div>
+      </a>
+      <a class="panel pcard rv" href="#control" data-cat="numerical">
+        <div class="thumb"><span class="bal">06</span><img src="assets/control/robot-x1.png" alt="Robot arm trajectory convergence" loading="lazy"></div>
+        <div class="body"><div class="no">Controls &amp; numerical</div><h3>Optimal control of nonlinear systems</h3><p>Shooting solvers verified against an exact solution, and a minimum-time robot arm.</p>
+        <div class="kpi"><b>&lt;4e-10</b><span>terminal error</span></div></div>
+      </a>
+      <a class="panel pcard rv" href="#pump" data-cat="thermal">
+        <div class="thumb"><span class="bal">07</span><img src="assets/pump/tdh.png" alt="Total dynamic head budget chart" loading="lazy"></div>
+        <div class="body"><div class="no">Class project · fluids</div><h3>Pump and piping sizing</h3><p>A short lab final project: head budget, flow-regime check, gravity return and valve C<sub>v</sub>.</p>
+        <div class="kpi"><b>36.0 m</b><span>total dynamic head</span></div></div>
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="section about" id="about">
-  <div class="wrap"><div class="about-grid">
-    <div class="shead" style="margin:0">
-      <span class="eyebrow">About</span>
-      <h2>Close to the hardware, always learning</h2>
-      <p>M.S. Mechanical Engineering candidate at the University of Florida, graduating December 2026. I'm drawn to roles where engineers stay close to the hardware, in mechanical design, structural and FEA analysis, test engineering, and manufacturing, with a particular pull toward aerospace, defense, energy, and automotive.</p>
+<!-- ===================== CASE STUDIES ===================== -->
+<section class="block" id="cases">
+  <div class="wrap cs-wrap">
+    <nav class="cs-rail" aria-label="Case studies">
+      <div class="tag-l">Case studies</div>
+      <a href="#digest">01 Rumen simulator</a>
+      <a href="#gasket">02 Gasket FEA</a>
+      <a href="#walker">03 Walker frame</a>
+      <a href="#deepdraw">04 Deep drawing</a>
+      <a href="#airengine">05 Air engine</a>
+      <a href="#control">06 Optimal control</a>
+      <a href="#pump">07 Pump sizing</a>
+      <a href="#work" style="margin-top:12px;color:var(--accInk)">↑ All projects</a>
+    </nav>
+    <div>
+<article class="cs" id="digest">
+  <div class="cs-head rv">
+    <div class="no" data-n="01">SENIOR CAPSTONE · THERMAL &amp; TEST</div>
+    <h3>Rumen digestion simulator: thermal design, build and test</h3>
+    <p class="sum">Benchtop vessel for an agricultural research lab that holds a fermentation culture at a set temperature, keeps it mixed and sealed, and logs temperature, pressure, methane and pH. Mechanical design lead on a 10-person senior capstone team; I owned the heating, mixing, vessel and support structure.</p>
+    <div class="cs-meta">
+      <div><span>Role</span><b>Mechanical design lead</b></div>
+      <div><span>When</span><b>2024 to 2025</b></div>
+      <div><span>Tools</span><b>Fusion 360 · SolidWorks Simulation · NI DAQ</b></div>
+      <div><span>Materials</span><b>316L · borosilicate</b></div>
+    </div>
+  </div>
+  <div class="glance rv">
+    <div><b>±0.1 °C</b><span>Steady-state PID hold, 30 to 50 °C</span></div>
+    <div><b>79 min</b><span>Setup time; +25% experiment throughput</span></div>
+    <div><b>IPX-5</b><span>Passed water-ingress test</span></div>
+    <div><b>4</b><span>Signals: temperature, pressure, methane, pH</span></div>
+  </div>
+  <div class="cs-cols rv">
+    <div class="txt">
+      <h4>Approach</h4>
+      <p>I sized the heaters from a lumped energy balance: bringing the charge from 20 to 50 °C takes about <b>188.5 kJ</b>, covered by two submerged 75 W rods under PID control. A thermal-resistance model of lid, walls and base set the expected heat-up time.</p>
+      <p>I sized the axial-flow impeller and shaft for thick, corn-syrup-like contents (about 3000 cP), using Reynolds number to set the mixing regime and the required torque to size the shaft and motor. Bending and fastener hand calculations were checked with SolidWorks Simulation. The vessel is borosilicate with 316L wetted parts and ports for a PT100, differential pressure, methane and pH.</p>
+      <h4 style="margin-top:22px">Tradeoffs</h4>
+      <p><b>Immersion rods over a jacket</b>: the legacy unit scorched the boundary layer; two rods heat gently and keep working if one fails. <b>Axial over radial impeller</b>: moves thick contents top to bottom to keep solids suspended. <b>Glass vessel</b>: scientists need to see it mixing.</p>
     </div>
     <div>
-      <div class="about-copy">
-        <p>My work spans nonlinear and contact FEA in Abaqus, structural analysis in ANSYS, thermal and hydraulic system design, and CAD in SolidWorks and Fusion 360 with <b>GD&amp;T to ASME Y14.5</b>. What I like most is that it ends at real hardware, machining parts to <b>0.001 in</b> and validating them on an instrumented bench.</p>
-        <p>I take a design from early sizing through simulation and into testing, weigh the tradeoffs behind each decision, and remain candid about what the results prove, including when they point to a redesign. As a <b>U.S. Citizen and clearance eligible</b>, I am ready for cleared aerospace and defense work.</p>
-      </div>
-      <div class="skills">
-        <div class="srow"><div class="h">Design and CAD</div><div class="b">SolidWorks, Fusion 360, DFM/DFA, tolerance analysis, BOM development, Pugh-chart selection</div></div>
-        <div class="srow"><div class="h">Analysis and FEA</div><div class="b">Abaqus (nonlinear, contact, hyperelastic, plasticity, shells), ANSYS static structural, mesh convergence, FMEA</div></div>
-        <div class="srow"><div class="h">Thermal and Fluids</div><div class="b">Lumped thermal design and PID heater sizing, pump and piping sizing, valve specification</div></div>
-        <div class="srow"><div class="h">Testing and Tools</div><div class="b">LabVIEW and NI DAQ, test-protocol development, MATLAB, Python, numerical optimization</div></div>
-        <div class="srow"><div class="h">Mfg and GD&amp;T</div><div class="b">GD&amp;T per ASME Y14.5, drawing packages, manual mill and lathe to 0.001 in, inspection, FDM printing</div></div>
+      <div class="eqbox"><div class="tex" data-tex="m c_p \frac{dT}{dt}=\dot Q_{heater}-\frac{T-T_\infty}{R_{lid}}-\frac{T-T_\infty}{R_{wall}}-\frac{T-T_\infty}{R_{base}}"></div><small>Lumped vessel energy balance used to size heater duty before hardware existed.</small></div>
+      <div class="panel lab" style="margin-top:14px">
+        <div class="panel lab-head" style="margin-bottom:10px"><div><div class="eyebrow">Interactive · heater sizing</div><h5>Energy to reach setpoint</h5></div></div>
+        <div class="ctrl"><label>Setpoint (from 20 °C)<b id="tsV">50 °C</b></label><input type="range" id="ts" min="30" max="50" step="1" value="50" aria-label="Setpoint temperature"></div>
+        <div class="readout">
+          <div><b id="eQ">188.5</b><span>Energy (kJ)</span></div>
+          <div class="hot"><b id="eT">21</b><span>Ideal min @150 W</span></div>
+          <div><b>6.28</b><span>m·c<sub>p</sub> (kJ/K)</span></div>
+        </div>
+        <div class="panel lab-note">m·c<sub>p</sub> is backed out of my 188.5 kJ for a 30 K rise. The ideal time ignores losses, so it is a lower bound; the resistance model set the real heat-up time.</div>
       </div>
     </div>
-  </div></div>
-</section>
+  </div>
+  <div class="part figs c3 rv">
+    <figure class="f"><div class="im"><img src="assets/digestv3/assembly.jpg" alt="Full assembly" loading="lazy"></div><figcaption><b>Full assembly</b>Fusion 360</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/digestv3/heater.png" alt="Immersion heater" loading="lazy"></div><figcaption><b>Heating</b>2 × 75 W immersion rods</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/digestv3/mixing.png" alt="Mixing schematic" loading="lazy"></div><figcaption><b>Mixing</b>Axial-flow impeller and draft tube</figcaption></figure>
+  </div>
+  <div class="part vl rv">
+    <div class="v"><h5>Validation</h5><ul><li>Five setpoints from 30 to 50 °C: steady-state error 0.04 to 0.10 °C, cross-checked with a separate thermometer.</li><li>Mixing within ~1.5 rpm at 100 and 120 rpm by tachometer; sealed unit passed IPX-5.</li></ul></div>
+    <div class="l"><h5>Limits</h5><ul><li>Precision floored near 0.1 °C by the sensors, not the controller.</li><li>In the 3000 cP test fluid the motor was torque-limited, reaching about 142 of its 150 rpm top speed. The methane sensor saturates at 10,000 ppm.</li></ul></div>
+  </div>
+</article>
 
-<section class="section contact" id="contact">
-  <div class="wrap">
-    <span class="eyebrow">Contact</span>
-    <h2>Let's build something that <span class="lit">has to work</span></h2>
-    <p class="lead">If your team designs, analyzes, builds, or tests hardware, especially in aerospace or defense, I would like to talk. I finish my M.S. in December 2026 and am available for roles in 2026.</p>
-    <div class="clist">
-      <a href="mailto:raphael.perez475@gmail.com"><span class="k">Email</span><span class="v">raphael.perez475@gmail.com</span></a>
-      <a href="tel:+13057837056"><span class="k">Phone</span><span class="v">(305) 783-7056</span></a>
-      <a href="https://www.linkedin.com/in/raphael--perez/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">in/raphael--perez</span></a>
-      <div class="it"><span class="k">Work authorization</span><span class="v lit">U.S. Citizen, clearance eligible</span></div>
+<article class="cs" id="gasket">
+  <div class="cs-head rv">
+    <div class="no" data-n="02">GRADUATE FEA · NONLINEAR &amp; CONTACT</div>
+    <h3>Engine head gasket: nonlinear contact FEA</h3>
+    <p class="sum">Individual graduate project. Determine whether an elastomer head gasket seals under 12.6 mm of head travel, and change the cross-section if it does not. The model is nonlinear in material, geometry and contact.</p>
+    <div class="cs-meta">
+      <div><span>Role</span><b>Solo, FEA engineer</b></div>
+      <div><span>When</span><b>2026</b></div>
+      <div><span>Tools</span><b>Abaqus · MATLAB · Python</b></div>
+      <div><span>Elements</span><b>CPE4RH hybrid</b></div>
     </div>
-    <div class="actions">
-      <a class="btn solid" href="files/Perez_Raphael_ME_Resume.pdf" download>Download résumé <span class="arr" aria-hidden="true">↓</span></a>
-      <a class="btn ghost" href="files/Perez_Raphael_ME_Resume.docx" download>Word (.docx)</a>
+  </div>
+  <div class="glance rv">
+    <div><b>2.22 → 0 mm</b><span>Seal gap closed by the redesign</span></div>
+    <div><b>0.9629</b><span>Ogden N=2 fit R² (Mooney-Rivlin 0.9105)</span></div>
+    <div><b>0.21%</b><span>Stress change, medium to fine mesh</span></div>
+    <div><b>12.6 mm</b><span>Head travel with frictional contact everywhere</span></div>
+  </div>
+  <div class="cs-cols rv">
+    <div class="txt">
+      <h4>Problem</h4>
+      <p>The head moves down 12.6 mm onto the rubber gasket with friction on every surface, including the gasket against itself. The original section left a <b>2.2246 mm gap</b> and spiked contact pressure at the crowns: an open leak path.</p>
+      <h4 style="margin-top:22px">Approach</h4>
+      <p>I fit Mooney-Rivlin and second-order Ogden models to simple-tension, planar-shear and equibiaxial test data by least squares in MATLAB, and picked Ogden N=2 on SSE, RMSE and R².</p>
+      <p>In Abaqus I used CPE4RH plane-strain hybrid elements, a mixed pressure-displacement formulation that avoids volumetric locking in near-incompressible rubber. I confirmed a medium mesh by convergence, ran a static step with geometric nonlinearity and light stabilization over at least 20 increments, and scripted Python to extract contact pressure along the seal face.</p>
+    </div>
+    <div>
+      <div class="eqbox"><div class="tex" data-tex="W=\sum_{i=1}^{2}\frac{2\mu_i}{\alpha_i^{2}}\left(\bar\lambda_1^{\alpha_i}+\bar\lambda_2^{\alpha_i}+\bar\lambda_3^{\alpha_i}-3\right)+\sum_{i=1}^{2}\frac{1}{D_i}\left(J-1\right)^{2i}"></div><small>Ogden N=2 strain-energy density. Four material constants identified from test data.</small></div>
+      <div class="figs c2">
+        <figure class="f" data-cap="Ogden N=2 fit against tension, shear and biaxial data."><div class="im"><img src="assets/gasket/fit-ogden.png" alt="Ogden fit" loading="lazy"></div><figcaption><b>Ogden N=2 fit</b>R² 0.9629 across all three modes</figcaption></figure>
+        <figure class="f" data-cap="Mooney-Rivlin fit: misses the stiffening at large stretch."><div class="im"><img src="assets/gasket/fit-mooney.png" alt="Mooney-Rivlin fit" loading="lazy"></div><figcaption><b>Mooney-Rivlin fit</b>R² 0.9105, rejected</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel lab rv">
+    <div class="panel lab-head">
+      <div><div class="eyebrow">Interactive · before vs after</div><h5>Drag to compare contact pressure</h5><p>Left: original section, pressure concentrated at the crowns with a gap. Right: redesigned section, full contact and pressure spread across the face.</p></div>
+    </div>
+    <div class="ba" id="ba">
+      <img src="assets/gasket/pressure-initial.jpg" alt="Contact pressure, original section">
+      <img class="after" src="assets/gasket/pressure-final.jpg" alt="Contact pressure, redesigned section">
+      <div class="bar"></div><span class="t l">ORIGINAL · 2.22 mm gap</span><span class="t r">REDESIGN · 0 mm gap</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare original and redesigned gasket">
+    </div>
+    <div class="panel lab-head" style="margin:22px 0 12px">
+      <div><div class="eyebrow">Mesh convergence</div><h5>Coarse, medium and fine meshes</h5></div>
+      <div class="seg" id="meshSeg"><button data-i="0">Coarse</button><button class="on" data-i="1">Medium (used)</button><button data-i="2">Fine</button></div>
+    </div>
+    <div class="panel lab-stage" style="aspect-ratio:1107/519"><img id="meshImg" src="assets/gasket/mesh-medium.jpg" alt="Medium mesh von Mises contour"><span class="lbl" id="meshLbl">MEDIUM · selected</span></div>
+    <div class="panel lab-note">Medium to fine changed peak stress by 0.21%, so medium was kept for the design iterations.</div>
+  </div>
+
+  <div class="part rv">
+    <h4>Key tradeoffs</h4>
+    <div class="trade">
+      <div><b>Ogden N=2 over Mooney-Rivlin</b><p>Closer on all three deformation modes, especially stiffening at large stretch.</p></div>
+      <div><b>CPE4RH hybrid elements</b><p>Pure-displacement elements lock on near-incompressible rubber and report false stresses.</p></div>
+      <div><b>Reshape the section, not raise preload</b><p>25 mm bulb arc, 4 mm bulb fillet, base fillets cut from 3.2 to 2 mm. Closes the gap at the same 12.6 mm travel without adding bolt load.</p></div>
+      <div><b>Accept ~200 N more reaction force</b><p>The larger crown pushes back harder at the same travel. Accepted because sealing is the governing requirement.</p></div>
+    </div>
+  </div>
+  <div class="part figs c2 rv">
+    <figure class="f" data-cap="Reaction force vs displacement, original geometry."><div class="im"><img src="assets/gasket/rf-initial.png" alt="Reaction force original" loading="lazy"></div><figcaption><b>Reaction force, original</b>Nonlinear rise confirms a hyperelastic model is needed</figcaption></figure>
+    <figure class="f" data-cap="Reaction force vs displacement, redesigned geometry."><div class="im"><img src="assets/gasket/rf-final.png" alt="Reaction force redesigned" loading="lazy"></div><figcaption><b>Reaction force, redesign</b>About 200 N higher at full travel</figcaption></figure>
+  </div>
+  <div class="part vl rv">
+    <div class="v"><h5>Validation</h5><ul><li>Model checked against all three independent test modes, not only the one it was fit to.</li><li>Mesh convergence quantified before trusting peak stresses.</li><li>Reaction force rises nonlinearly with displacement, as a hyperelastic model predicts.</li></ul></div>
+    <div class="l"><h5>Limits</h5><ul><li>2D plane-strain idealization; a 3D segment would capture corner end effects.</li><li>No thermal or viscoelastic behavior, which a hot, long-life gasket would see.</li></ul></div>
+  </div>
+</article>
+
+<article class="cs" id="walker">
+  <div class="cs-head rv">
+    <div class="no" data-n="03">STRUCTURAL DESIGN · TEAM PROJECT</div>
+    <h3>Fall-prevention walker: frame structural analysis</h3>
+    <p class="sum">Team design project for a walker that locks to arrest a fall. I owned the frame, the locking mechanism, the stress analysis, material selection and the GD&amp;T drawings.</p>
+    <div class="cs-meta">
+      <div><span>Role</span><b>Mechanical design engineer</b></div>
+      <div><span>When</span><b>2023</b></div>
+      <div><span>Tools</span><b>Fusion 360 · ANSYS R22.2</b></div>
+      <div><span>Material</span><b>6061-T6 (FMEA-driven)</b></div>
+    </div>
+  </div>
+  <div class="glance rv">
+    <div><b>FOS 1.00</b><span>Upper frame under the bounding load, flagged</span></div>
+    <div><b>294.7 lbf</b><span>Combined handle load; hand calc matched FEA</span></div>
+    <div><b>5 × 2</b><span>Members analyzed × bounding load cases</span></div>
+    <div><b>&gt; 200</b><span>Upper-frame FOS when seated</span></div>
+  </div>
+  <div class="cs-cols rv">
+    <div class="txt">
+      <h4>Problem</h4>
+      <p>Prove the frame survives a conservative worst case, choose a material that is strong, light and corrosion resistant, and release manufacturable GD&amp;T drawings, while finding any member without enough margin.</p>
+      <h4 style="margin-top:22px">Approach</h4>
+      <p>ANSYS static structural on all five load-bearing members under two bounding cases: standing, with full body weight through the handles, and seated. The handle case is deliberately conservative, so a member that passes it is safe in normal use. I then cross-checked the critical member with a closed-form hand calculation.</p>
+      <p>The FMEA ranked stiffness per weight and corrosion highest, which pointed to <b>6061-T6</b> over steel or polymer.</p>
+    </div>
+    <div>
+      <div class="eqbox"><div class="tex" data-tex="\mathrm{FOS}=\frac{\sigma_y}{\sigma_{vM,\max}}\qquad \sigma=\frac{M\,c}{I}"></div><small>Factor of safety from peak von Mises stress, checked by beam bending on the critical member.</small></div>
+      <figure class="f"><div class="im"><img src="assets/walker/hero.jpg" alt="Walker CAD render" loading="lazy"></div><figcaption><b>Full walker</b>Fusion 360 assembly</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel lab rv">
+    <div class="panel lab-head">
+      <div><div class="eyebrow">Interactive · margin vs user load</div><h5>What load can the upper frame take?</h5><p>The analysis is linear static, so the critical member's factor of safety scales inversely with load. Move the slider to see where a published weight limit would need to sit.</p></div>
+    </div>
+    <div class="panel lab-grid">
+      <div>
+        <div class="ctrl"><label>Load through handles<b id="wV">294.7 lbf</b></label><input type="range" id="wl" min="100" max="400" step="0.1" value="294.7" aria-label="Handle load in pounds-force"></div>
+        <div class="gauge"><svg id="gauge" viewBox="0 0 240 140" aria-label="Factor of safety gauge"></svg></div>
+        <div class="fos-status" id="fosStat"></div>
+      </div>
+      <div class="metrics">
+        <div><span>Upper-frame FOS</span><b id="fosV">1.00</b></div>
+        <div><span>Load for FOS 1.5</span><b>196.5 lbf</b></div>
+        <div><span>Load for FOS 2.0</span><b>147.4 lbf</b></div>
+        <div><span>Other four members</span><b>FOS ≈ 1.7 to 19</b></div>
+        <div class="panel lab-note" style="margin:0;padding:10px 12px;display:block">FOS(W) = 1.00 × 294.7 / W. Static only; a real fall adds an impact factor.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part figs c3 rv">
+    <figure class="f"><div class="im"><img src="assets/walker/fea-upper.jpg" alt="Upper frame von Mises" loading="lazy"></div><figcaption><b>Upper frame</b>Critical member, FOS 1.00</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/walker/fea-lower.jpg" alt="Lower frame von Mises" loading="lazy"></div><figcaption><b>Lower frame</b>Healthy margin</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/walker/fea-seatarm.jpg" alt="Seat arm von Mises" loading="lazy"></div><figcaption><b>Seat arm</b>Healthy margin</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/walker/drawing.png" alt="GD&T bracket drawing" loading="lazy"></div><figcaption><b>GD&amp;T drawing</b>ASME Y14.5 detail drawing</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/walker/mech-deployed.jpg" alt="Locking mechanism deployed" loading="lazy"></div><figcaption><b>Mechanism deployed</b>Fall-arrest lock engaged</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/walker/printed.jpg" alt="3D printed prototype part" loading="lazy"></div><figcaption><b>Prototype part</b>FDM-printed hardware</figcaption></figure>
+  </div>
+  <div class="part vl rv">
+    <div class="v"><h5>Validation</h5><ul><li>Hand calc agreed with FEA on the critical member.</li><li>Other four members carry FOS of roughly 1.7 to 19.</li><li>Upper frame is comfortable seated (FOS over 200); only the standing-handle case drives it.</li></ul></div>
+    <div class="l"><h5>Limits</h5><ul><li><b>Not acceptable as drawn.</b> It needs a gusset or larger section, or a published weight limit, before use.</li><li>Static analysis only; a real fall is dynamic and applies an impact factor.</li></ul></div>
+  </div>
+</article>
+
+<article class="cs" id="deepdraw">
+  <div class="cs-head rv">
+    <div class="no" data-n="04">GRADUATE FEA · PLASTICITY &amp; FORMING</div>
+    <h3>Deep-drawing forming simulation</h3>
+    <p class="sum">Individual graduate project on the NUMIFORM benchmark: elastic-plastic forming of a steel blank, including springback after tool release, at two binder forces. Low binder force allows wrinkling and springback; high binder force increases thinning and press load.</p>
+    <div class="cs-meta">
+      <div><span>Role</span><b>Solo, FEA engineer</b></div>
+      <div><span>When</span><b>2026</b></div>
+      <div><span>Tools</span><b>Abaqus/Standard</b></div>
+      <div><span>Elements</span><b>S4R shells, ¼ symmetry</b></div>
+    </div>
+  </div>
+  <div class="cs-cols rv">
+    <div class="txt">
+      <h4>Problem</h4>
+      <p>A 350 × 35 × 0.78 mm steel blank is drawn 70 mm into a die. Forming runs fail two ways: contact-driven non-convergence, and results that ignore the elastic springback that sets the final part shape.</p>
+      <h4 style="margin-top:22px">Approach</h4>
+      <p>S4R reduced-integration shells on a quarter model with two symmetry planes; punch, holder and die as analytical rigid surfaces. Four steps (seat holder, apply binder force, 70 mm stroke, release tools) so each contact state is stable before it is loaded. Linear isotropic hardening, friction μ = 0.14.</p>
+    </div>
+    <div>
+      <div class="eqbox"><div class="tex" data-tex="\sigma_y(\bar\varepsilon^{p})=\sigma_{y0}+H\,\bar\varepsilon^{p},\qquad \mu=0.14"></div><small>Linear isotropic hardening and Coulomb friction on all tool contacts.</small></div>
+      <figure class="f"><div class="im"><img src="assets/deepdraw/schematic.png" alt="Tooling schematic" loading="lazy"></div><figcaption><b>Tooling</b>NUMIFORM benchmark geometry</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel lab rv">
+    <div class="panel lab-head">
+      <div><div class="eyebrow">Interactive · binder force</div><h5>Binder force and result field</h5><p>Both cases are my simulation results at the end of the 70 mm stroke and after springback.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="seg" id="ddForce"><button data-k="lo">1.25 kN</button><button class="on" data-k="hi">8.8 kN</button></div>
+        <div class="seg" id="ddField"><button class="on" data-k="mises">von Mises</button><button data-k="spring">Springback</button></div>
+      </div>
+    </div>
+    <div class="panel lab-grid">
+      <div class="panel lab-stage" style="aspect-ratio:1342/680"><img id="ddImg" src="assets/deepdraw/mises-88.jpg" alt="Deep draw result"><span class="lbl" id="ddLbl">8.8 kN · von Mises</span></div>
+      <div class="metrics">
+        <div><span>Max wall thinning</span><b id="ddT">11.22%</b></div>
+        <div><span>Peak punch force</span><b id="ddF">3161 N</b></div>
+        <div><span>Blank elongation</span><b id="ddE">12.74 mm</b></div>
+        <div><span>Springback</span><b id="ddS">Reduced</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part figs c2 rv">
+    <figure class="f"><div class="im"><img src="assets/deepdraw/thickness.png" alt="Thickness along cord length" loading="lazy"></div><figcaption><b>Section thickness</b>Both binder forces along the cord</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/deepdraw/force.png" alt="Punch force vs displacement" loading="lazy"></div><figcaption><b>Punch force</b>648 N vs 3161 N peak</figcaption></figure>
+  </div>
+  <div class="part rv">
+    <h4>Key tradeoffs</h4>
+    <div class="trade">
+      <div><b>S4R shells over solids</b><p>The blank is 450 times longer than it is thick; shells capture bending and thinning at a fraction of the cost.</p></div>
+      <div><b>Analytical rigid tooling</b><p>Tool flex is negligible next to blank plasticity, and it removes a contact-stiffness unknown.</p></div>
+      <div><b>Four steps, not one</b><p>Seating binder contact before punch travel prevents the rigid-body motion that stops forming runs from converging.</p></div>
+    </div>
+  </div>
+  <div class="part vl rv">
+    <div class="v"><h5>Validation</h5><ul><li>Punch reaction cross-checked two ways: history output vs summed field reactions, 647.3 vs 647.8 N.</li><li>Deformed shapes mirrored across symmetry planes and checked for false edge constraint.</li></ul></div>
+    <div class="l"><h5>Limits</h5><ul><li>Isotropic hardening misses the Bauschinger effect on the reverse bend; kinematic hardening would sharpen springback.</li><li>No sheet anisotropy or forming-limit check.</li></ul></div>
+  </div>
+</article>
+
+<article class="cs" id="airengine">
+  <div class="cs-head rv">
+    <div class="no" data-n="05">DESIGN &amp; MANUFACTURING</div>
+    <h3>Air engine assembly: design and manufacturing</h3>
+    <p class="sum">Rotary-to-linear pneumatic assembly. I designed it and machined six aluminum parts on a manual lathe and knee mill, then assembled it to run on shop air.</p>
+    <div class="cs-meta">
+      <div><span>Role</span><b>Design &amp; manufacturing</b></div>
+      <div><span>When</span><b>2022</b></div>
+      <div><span>Machines</span><b>Manual lathe · knee mill</b></div>
+      <div><span>Output</span><b>Parts, drawings, BOM</b></div>
+    </div>
+  </div>
+  <div class="glance rv">
+    <div><b>±0.01 mm</b><span>Tolerance held on machined parts</span></div>
+    <div><b>6</b><span>Aluminum parts machined</span></div>
+    <div><b>8+</b><span>Revision-lettered drawing sheets</span></div>
+    <div><b>Ran</b><span>On shop air, as assembled</span></div>
+  </div>
+  <div class="cs-cols rv">
+    <div class="txt">
+      <h4>Approach</h4>
+      <p>Tight tolerances only on the piston-bore running fit and shaft seats, where leakage and runout matter. Non-mating features have open tolerances to save machining time.</p>
+      <p>Each part got a process plan before stock was touched (face, turn, drill, bore, mill), and inspection results fed back into drawing revisions.</p>
+      <h4 style="margin-top:22px">Tradeoffs</h4>
+      <p><b>Drill, then single-point bore</b>: boring corrects drill wander and hits location and diameter together. <b>Revision letters over redlines</b>: the package stays matched to the parts on the bench.</p>
+    </div>
+    <div class="panel lab" style="margin-top:0">
+      <div class="panel lab-head" style="margin-bottom:10px"><div><div class="eyebrow">Drawing package</div></div>
+        <div class="seg" id="aeSeg"><button class="on" data-i="0">Assembly</button><button data-i="1">Exploded</button><button data-i="2">Piston block</button><button data-i="3">Flywheel</button></div></div>
+      <div class="panel lab-stage" style="aspect-ratio:2200/1711"><img id="aeImg" src="assets/airengine/assembly.png" alt="Air engine drawing"></div>
+      <div class="panel lab-note">Click the drawing to open it full size.</div>
+    </div>
+  </div>
+  <div class="part vl rv">
+    <div class="v"><h5>Validation</h5><ul><li>Every critical dimension measured and dispositioned before assembly; the engine ran on shop air.</li></ul></div>
+    <div class="l"><h5>Limits</h5><ul><li>No surface-finish (Ra) callouts on the bore yet.</li><li>Hand metrology only; CMM on position tolerances is the production follow-on.</li></ul></div>
+  </div>
+</article>
+
+<article class="cs" id="control">
+  <div class="cs-head rv">
+    <div class="no" data-n="06">CONTROLS &amp; NUMERICAL METHODS</div>
+    <h3>Optimal control of nonlinear systems</h3>
+    <p class="sum">Individual graduate project: two optimal control problems solved in MATLAB. A hyper-sensitive problem with an exact solution used for verification, and a minimum-time maneuver of a six-state robot arm with bounded torques.</p>
+    <div class="cs-meta">
+      <div><span>Role</span><b>Solo, controls &amp; analysis</b></div>
+      <div><span>When</span><b>2026</b></div>
+      <div><span>Tools</span><b>MATLAB</b></div>
+      <div><span>Methods</span><b>Pontryagin · shooting</b></div>
+    </div>
+  </div>
+  <div class="glance rv">
+    <div><b>&lt; 4e-10</b><span>Terminal error vs exact solution, all six horizons</span></div>
+    <div><b>10 to 1000</b><span>Time horizons solved</span></div>
+    <div><b>12.14 → 9.63 s</b><span>Robot-arm minimum time</span></div>
+    <div><b>200</b><span>Torque-limit check points per control</span></div>
+  </div>
+  <div class="cs-cols rv">
+    <div class="txt">
+      <h4>Approach</h4>
+      <p>I derived the optimality conditions from the Hamiltonian by hand, including an exact closed-form solution used as a reference. Then I split the horizon into short intervals solved together (multiple shooting), which keeps every integration well conditioned where single shooting diverges.</p>
+      <p>For the arm, I parameterized the torques and minimized maneuver time directly, enforcing torque limits at 200 points along each control.</p>
+      <h4 style="margin-top:22px">Tradeoffs</h4>
+      <p><b>Multiple over single shooting</b> survives exponential growth. <b>Direct method for the arm</b> handles torque bounds and free final time natively. <b>An exact reference</b> turns "it converged" into a measured error.</p>
+    </div>
+    <div>
+      <div class="eqbox"><div class="tex" data-tex="H=L+\lambda^{T}f,\quad \dot x=\frac{\partial H}{\partial \lambda},\quad \dot\lambda=-\frac{\partial H}{\partial x},\quad \frac{\partial H}{\partial u}=0"></div><small>Pontryagin minimum principle: the state-costate boundary-value problem.</small></div>
+      <div class="panel lab" style="margin-top:14px">
+        <div class="panel lab-head" style="margin-bottom:10px"><div><div class="eyebrow">Figures</div></div>
+          <div class="seg" id="ocSeg"><button class="on" data-i="0">State x</button><button data-i="1">Costate λ</button><button data-i="2">Arm angle</button><button data-i="3">Arm torque</button></div></div>
+        <div class="panel lab-stage" style="aspect-ratio:4/3"><img id="ocImg" src="assets/control/ms-x.jpg" alt="Optimal control figure"></div>
+        <div class="panel lab-note" id="ocNote">Numerical solution overlaid on the exact one across six horizons.</div>
+      </div>
+    </div>
+  </div>
+  <div class="part vl rv">
+    <div class="v"><h5>Validation</h5><ul><li>States, controls and costates overlaid on the exact solution; terminal constraint met to under 4e-10.</li></ul></div>
+    <div class="l"><h5>Limits</h5><ul><li>The direct method gives an upper bound on the true minimum time; collocation would certify how close 9.63 s is.</li><li>A smooth control parameterization may round off a true bang-bang optimum.</li></ul></div>
+  </div>
+</article>
+
+<article class="cs" id="pump">
+  <div class="cs-head rv">
+    <div class="no" data-n="07">FLUID MECHANICS · SYSTEM DESIGN<span class="classnote">CLASS PROJECT</span></div>
+    <h3>Pump and piping system sizing</h3>
+    <p class="sum">A short final project for my thermal sciences design and lab course. A hydraulic press needs 30 to 40 GPM at 50 psia, and I sized the loop around it: total head, pump, return line and throttling valve.</p>
+    <div class="cs-meta">
+      <div><span>Role</span><b>Class final project</b></div>
+      <div><span>Tools</span><b>MATLAB · hand calcs</b></div>
+      <div><span>Methods</span><b>Darcy-Weisbach · K-factors</b></div>
+      <div><span>Selection</span><b>3 hp pump · C<sub>v</sub> 29 valve</b></div>
+    </div>
+  </div>
+  <div class="glance rv">
+    <div><b>36.0 m</b><span>Total dynamic head (118 ft)</span></div>
+    <div><b>36.6 m</b><span>Selected 3 hp pump at 40 GPM</span></div>
+    <div><b>2 in</b><span>Return drains by gravity, no second pump</span></div>
+    <div><b>C<sub>v</sub> 29</b><span>Globe valve, exact catalog match</span></div>
+  </div>
+  <div class="cs-cols rv">
+    <div class="txt">
+      <h4>Approach</h4>
+      <p>A mechanical energy balance from tank to press, summing pressure rise, elevation, pipe friction, fitting losses and kinetic head. I checked Reynolds number first: both lines were below 4000, so I used the laminar <b>f = 64/Re</b> instead of a turbulent correlation.</p>
+      <p>For the return, a MATLAB loop sweeps pipe size, solving velocity, Re, friction and head loss, then a new velocity from Torricelli with relaxation until it settles within 1%.</p>
+    </div>
+    <div>
+      <div class="eqbox"><div class="tex" data-tex="H_{p}=\frac{\Delta P}{\rho g}+\Delta z+\left(f\frac{L}{D}+\sum K\right)\frac{V^{2}}{2g},\qquad f=\frac{64}{Re}"></div><small>Pump-side head budget, laminar friction after the regime check.</small></div>
+      <div class="eqbox"><div class="tex" data-tex="C_v=\frac{Q}{\sqrt{\Delta P/SG}}"></div><small>Valve sized from the real 6.3 ft/s discharge and globe-valve K of 7.1: a 1.65 psi drop at 40 GPM.</small></div>
+    </div>
+  </div>
+
+  <div class="panel lab rv">
+    <div class="panel lab-head">
+      <div><div class="eyebrow">Interactive · head budget &amp; return line</div><h5>Head budget and return-line size</h5><p>Hover the budget. Then set the required flow and pick a return size; capacities come from my iterative Darcy-Weisbach solution.</p></div>
+    </div>
+    <div class="hbar" id="hbar"></div>
+    <div class="hlegend" id="hleg"></div>
+    <div class="ctrl" style="margin-top:22px"><label>Required return flow<b id="qrV">40 GPM</b></label><input type="range" id="qr" min="30" max="60" step="1" value="40" aria-label="Required return flow in GPM"></div>
+    <div class="pipes" id="pipes"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <div class="part figs c2 rv">
+    <figure class="f"><div class="im"><img src="assets/pump/schematic.png" alt="System schematic" loading="lazy"></div><figcaption><b>System schematic</b>Pressurized supply, gravity return</figcaption></figure>
+    <figure class="f"><div class="im"><img src="assets/pump/return.png" alt="Return line sizing" loading="lazy"></div><figcaption><b>Return-line sizing</b>2 in is the smallest that clears 40 GPM</figcaption></figure>
+  </div>
+  <div class="part vl rv">
+    <div class="v"><h5>Validation</h5><ul><li>Pump checked on the manufacturer curve: 36.6 m at 40 GPM clears 36.0 m.</li><li>Every return size 2 in and up loses less than the 8 ft of available head.</li><li>Valve C<sub>v</sub> matched to a real catalog globe valve, integrated with reducing bushings.</li></ul></div>
+    <div class="l"><h5>Limits</h5><ul><li>Steady state only; no startup transients or water hammer on valve closure.</li><li>2 in return sits near the head limit, so gravity margin thins as the tank drains.</li><li>Suction-side NPSH is the next check before purchase.</li></ul></div>
+  </div>
+</article>
     </div>
   </div>
 </section>
 
-<footer>
+<!-- ===================== ABOUT ===================== -->
+<section class="block band" id="about">
   <div class="wrap">
-    <span>Raphael Perez, Mechanical Engineer</span>
-    <span><a href="#top">Back to top ↑</a></span>
+    <div class="sec-head rv">
+      <div><div class="cut"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4 H14 V17"/><polygon points="9,14 14,21 19,14"/></svg><span>About</span></div><h2>Background</h2></div>
+      <p>U.S. Citizen, clearance eligible, finishing my M.S. in December 2026 and open to relocation.</p>
+    </div>
+    <div class="about">
+      <div class="rv">
+        <p>I'm a mechanical engineer focused on structural and thermal analysis of hardware. At Rocket Lab I run thermal, structural and vibration analyses of engine components, set up loads and boundary conditions with hand calculations, correlate models to test data, and report margins for design and qualification reviews.</p>
+        <p>My graduate coursework covers nonlinear FEA, continuum mechanics and optimal control. My undergraduate projects included leading the mechanical design of an instrumented test vessel from trade study to validation, structural analysis with GD&amp;T drawing packages, and machining.</p>
+        <p>I'm looking for full-time roles in <b>propulsion, structures, thermal analysis and test</b> in aerospace and defense, starting after December 2026.</p>
+        <div class="skills">
+          <div><h6>Analysis</h6><div class="tags"><span>Nonlinear structural FEA</span><span>Coupled thermo-structural</span><span>Modal</span><span>Random vibration</span><span>PSD envelopes</span><span>Fatigue</span><span>NASA-STD-5012</span><span>Contact</span><span>Hyperelastic</span><span>Plasticity</span></div></div>
+          <div><h6>Software</h6><div class="tags"><span>ANSYS Workbench / Mechanical</span><span>Abaqus/Standard</span><span>Siemens NX</span><span>Teamcenter</span><span>SolidWorks</span><span>Fusion 360</span></div></div>
+          <div><h6>Code &amp; test</h6><div class="tags"><span>Python</span><span>MATLAB</span><span>Git</span><span>FFT / PSD</span><span>Spectrograms</span><span>Test correlation</span><span>LabVIEW / NI DAQ</span><span>Ultrasonic bolt preload</span></div></div>
+          <div><h6>Design &amp; mfg</h6><div class="tags"><span>GD&amp;T (ASME Y14.5)</span><span>Tolerance analysis</span><span>DFM / DFA</span><span>FMEA</span><span>BOM</span><span>Manual mill / lathe</span></div></div>
+        </div>
+      </div>
+      <div class="edu rv">
+        <div class="panel"><div class="w">DEC 2026</div><h5>M.S. Mechanical Engineering</h5><p>University of Florida · GPA 4.00<br>Advanced Finite Element Methods (Abaqus), Optimal Control, Continuum Mechanics</p></div>
+        <div class="panel"><div class="w">MAY 2025</div><h5>B.S. Mechanical Engineering, Cum Laude</h5><p>University of Florida · Minor in Biomechanics · GPA 3.65 (major 3.73)<br>Heat Transfer, Fluid Mechanics, Thermodynamics, Mechanics of Materials</p></div>
+        <div class="panel"><div class="w">STATUS</div><h5>U.S. Citizen · Clearance eligible</h5><p>Working in Long Beach, CA. Open to relocation.</p></div>
+      </div>
+    </div>
   </div>
-</footer>
+</section>
 
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="rv">
+      <div class="cut"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4 H14 V17"/><polygon points="9,14 14,21 19,14"/></svg><span>Contact</span></div>
+      <h2>Contact</h2>
+      <p>Looking for full-time roles in structural, thermal and propulsion analysis starting after December 2026.</p>
+      <div class="hero-actions">
+        <a class="btn solid" href="mailto:raphael.perez475@gmail.com">Email me</a>
+        <a class="btn" href="files/Perez_Raphael_ME_Resume.pdf" target="_blank" rel="noopener">Résumé PDF</a>
+        <a class="btn" href="files/Perez_Raphael_ME_Resume.docx">Résumé DOCX</a>
+      </div>
+    </div>
+    <div class="ctable rv">
+      <div class="row"><span>Email</span><b id="cEmail">raphael.perez475@gmail.com</b><button class="copy" data-copy="cEmail" type="button">Copy</button></div>
+      <div class="row"><span>Phone</span><b id="cPhone">(305) 783-7056</b><button class="copy" data-copy="cPhone" type="button">Copy</button></div>
+      <a class="row" href="https://www.linkedin.com/in/raphael--perez/" target="_blank" rel="noopener"><span>LinkedIn</span><b>in/raphael--perez</b><span>↗</span></a>
+      <div class="row"><span>Authorization</span><b>U.S. Citizen, clearance eligible</b><span></span></div>
+    </div>
+  </div>
+</section>
 </main>
 
+<footer><div class="wrap"><span>© 2026 Raphael Perez · Mechanical Engineer</span><span>Drawn in HTML, CSS and JavaScript · <a href="#top">Back to top ↑</a></span></div></footer>
+
 <div id="lb" role="dialog" aria-modal="true" aria-label="Figure viewer">
-  <span class="lb-count" id="lbCount"></span>
-  <button class="lb-x" aria-label="Close">ESC ✕</button>
-  <button class="lb-p" aria-label="Previous figure">←</button>
-  <div class="lb-stage"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><p class="lb-cap"></p></div>
-  <button class="lb-n" aria-label="Next figure">→</button>
+  <span class="cnt" id="lbCnt"></span>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="p" aria-label="Previous">←</button>
+  <button class="n" aria-label="Next">→</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="assets/js/motion.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="app.js?v=6"></script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="app.js?v=8"></script>
 </body>
 </html>
